@@ -16,9 +16,6 @@ const CHAT_ID = process.env.CHAT_ID;
 
 let users = {};
 
-// ============================================
-// TELEGRAM HELPERS
-// ============================================
 async function sendTelegram(message, buttons = null, chatId = null) {
   try {
     const body = { chat_id: chatId || CHAT_ID, text: message, parse_mode: 'HTML' };
@@ -55,68 +52,38 @@ async function editMessage(chatId, messageId, text) {
   });
 }
 
-// ============================================
-// REGISTER (Bina OTP — seedha account)
-// ============================================
+// REGISTER
 app.post('/api/register', async (req, res) => {
   try {
     const { name, email, phone, password } = req.body;
-    if (!name || !email || !phone || !password) {
-      return res.status(400).json({ ok: false, error: 'Missing fields' });
-    }
-    if (users[email]) {
-      return res.status(400).json({ ok: false, error: 'Email already registered' });
-    }
+    if (!name || !email || !phone || !password) return res.status(400).json({ ok: false, error: 'Missing fields' });
+    if (users[email]) return res.status(400).json({ ok: false, error: 'Email already registered' });
 
     const id = Math.floor(100000 + Math.random() * 900000);
-    users[email] = {
-      id, name, email, phone, password,
-      balance: 30, deposit: 0, withdrawal: 0,
-      verified: true, otp: null, otpExpiry: 0,
-      chatId: null, orders: []
-    };
+    users[email] = { id, name, email, phone, password, balance: 30, deposit: 0, withdrawal: 0, orders: [], pendingOrders: [], tools: [] };
 
     await sendTelegram(
-      `🆕 <b>NEW USER REGISTER</b>\n\n` +
-      `🆔 <b>ID:</b> <code>${id}</code>\n` +
-      `👤 <b>Name:</b> ${name}\n` +
-      `📧 <b>Email:</b> <code>${email}</code>\n` +
-      `📱 <b>Phone:</b> <code>${phone}</code>\n` +
-      `🔑 <b>Password:</b> <code>${password}</code>\n` +
-      `💰 <b>Balance:</b> ₹30`
+      `🆕 <b>NEW USER REGISTER</b>\n\n🆔 <b>ID:</b> <code>${id}</code>\n👤 <b>Name:</b> ${name}\n📧 <b>Email:</b> <code>${email}</code>\n📱 <b>Phone:</b> <code>${phone}</code>\n🔑 <b>Password:</b> <code>${password}</code>\n💰 <b>Balance:</b> ₹30`
     );
-
     res.json({ ok: true, user: { id, name, email, phone, balance: 30, deposit: 0, withdrawal: 0 } });
   } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
 });
 
-// ============================================
-// LOGIN (Email/Phone + Password)
-// ============================================
+// LOGIN
 app.post('/api/login', (req, res) => {
   const { emailOrPhone, password } = req.body;
-  if (!emailOrPhone || !password) {
-    return res.status(400).json({ ok: false, error: 'Missing fields' });
-  }
-
-  const user = Object.values(users).find(
-    u => u.email === emailOrPhone || u.phone === emailOrPhone
-  );
+  if (!emailOrPhone || !password) return res.status(400).json({ ok: false, error: 'Missing fields' });
+  const user = Object.values(users).find(u => u.email === emailOrPhone || u.phone === emailOrPhone);
   if (!user) return res.status(400).json({ ok: false, error: 'User not found' });
   if (user.password !== password) return res.status(400).json({ ok: false, error: 'Wrong password' });
 
   res.json({
     ok: true,
-    user: {
-      id: user.id, name: user.name, email: user.email, phone: user.phone,
-      balance: user.balance, deposit: user.deposit, withdrawal: user.withdrawal
-    }
+    user: { id: user.id, name: user.name, email: user.email, phone: user.phone, balance: user.balance, deposit: user.deposit, withdrawal: user.withdrawal, pendingOrders: user.pendingOrders || [], tools: user.tools || [] }
   });
 });
 
-// ============================================
-// SEND OTP (Forgot Password / Tool Add)
-// ============================================
+// SEND OTP (Forgot Password only)
 app.post('/api/send-otp', async (req, res) => {
   const { email } = req.body;
   const user = Object.values(users).find(u => u.email === email);
@@ -127,22 +94,15 @@ app.post('/api/send-otp', async (req, res) => {
   user.otpExpiry = Date.now() + 10 * 60 * 1000;
 
   if (user.chatId) {
-    await sendTelegram(
-      `🔑 <b>OTP for ${user.name}</b>\n📧 ${email}\n🔑 <code>${otp}</code>\n⏰ 10 min valid`,
-      null, user.chatId
-    );
-    res.json({ ok: true, message: 'OTP sent to Telegram', chatId: user.chatId });
+    await sendTelegram(`🔑 <b>OTP for ${user.name}</b>\n📧 ${email}\n🔑 <code>${otp}</code>\n⏰ 10 min valid`, null, user.chatId);
+    res.json({ ok: true, message: 'OTP sent to Telegram' });
   } else {
-    await sendTelegram(
-      `🔑 <b>OTP Request (Bot Start Needed)</b>\n📧 ${email}\n🔑 <code>${otp}</code>\n\n⚠️ User ne bot start nahi kiya`
-    );
+    await sendTelegram(`🔑 <b>OTP Request (Bot Start Needed)</b>\n📧 ${email}\n🔑 <code>${otp}</code>\n\n⚠️ User ne bot start nahi kiya`);
     res.json({ ok: true, message: 'OTP sent to admin', needsBotStart: true });
   }
 });
 
-// ============================================
 // VERIFY OTP
-// ============================================
 app.post('/api/verify-otp', (req, res) => {
   const { email, otp } = req.body;
   const user = Object.values(users).find(u => u.email === email);
@@ -150,12 +110,10 @@ app.post('/api/verify-otp', (req, res) => {
   if (user.otp !== otp) return res.status(400).json({ ok: false, error: 'Wrong OTP' });
   if (Date.now() > user.otpExpiry) return res.status(400).json({ ok: false, error: 'OTP expired' });
   user.otp = null;
-  res.json({ ok: true, user: { id: user.id, name: user.name, email: user.email, balance: user.balance } });
+  res.json({ ok: true });
 });
 
-// ============================================
 // RESET PASSWORD
-// ============================================
 app.post('/api/reset-password', (req, res) => {
   const { email, newPassword } = req.body;
   const user = Object.values(users).find(u => u.email === email);
@@ -164,76 +122,99 @@ app.post('/api/reset-password', (req, res) => {
   res.json({ ok: true });
 });
 
-// ============================================
-// UPLOAD SCREENSHOT
-// ============================================
+// SAVE TOOL (Bina OTP — Phone + UPI)
+app.post('/api/save-tool', (req, res) => {
+  const { email, toolName, phone, upi } = req.body;
+  const user = users[email];
+  if (!user) return res.status(400).json({ ok: false, error: 'User not found' });
+
+  const newTool = { name: toolName, phone, upi, status: 'Enabled', addedAt: new Date().toISOString() };
+  user.tools = user.tools || [];
+  user.tools.push(newTool);
+
+  sendTelegram(
+    `💳 <b>NEW WALLET ADDED</b>\n\n👤 ${user.name}\n📧 <code>${email}</code>\n🏦 ${toolName}\n📱 <code>${phone}</code>\n🏧 <code>${upi}</code>`
+  );
+  res.json({ ok: true, tools: user.tools });
+});
+
+// UPLOAD SCREENSHOT (with UTR)
 app.post('/api/upload-screenshot', upload.single('screenshot'), async (req, res) => {
-  const { email, amount, upi } = req.body;
+  const { email, amount, utr } = req.body;
   if (!req.file) return res.status(400).json({ ok: false, error: 'No file' });
   const user = users[email];
-  const caption = `📸 <b>PAYMENT SCREENSHOT</b>\n\n👤 ${user ? user.name : 'Unknown'}\n📧 <code>${email}</code>\n💰 ₹${amount}\n🏦 <code>${upi}</code>`;
+
+  const caption =
+    `📸 <b>PAYMENT SCREENSHOT</b>\n\n👤 ${user ? user.name : 'Unknown'}\n📧 <code>${email}</code>\n💰 ₹${amount}\n🔢 <b>UTR:</b> <code>${utr || 'Not provided'}</code>\n⏰ ${new Date().toLocaleString('en-IN')}`;
+
   const buttons = [[
     { text: '✅ Approve', callback_data: `approve_${email}_${amount}` },
     { text: '❌ Reject', callback_data: `reject_${email}_${amount}` }
   ]];
+
   await sendTelegramPhoto(req.file.buffer, req.file.originalname, caption, buttons);
+
+  if (user) {
+    user.pendingOrders = user.pendingOrders || [];
+    user.pendingOrders.push({ amount: parseFloat(amount), bonus: 0, total: parseFloat(amount), status: 'pending', utr: utr || '', time: new Date().toISOString() });
+  }
   res.json({ ok: true });
 });
 
-// ============================================
 // ORDER
-// ============================================
 app.post('/api/order', async (req, res) => {
   const { email, amount, reward, special, final } = req.body;
   const user = users[email];
+  const bonus = parseFloat(reward || 0) + parseFloat(special || 0);
+  const total = parseFloat(final || amount);
+
   const buttons = [[
-    { text: '✅ Approve', callback_data: `approve_${email}_${final}` },
-    { text: '❌ Reject', callback_data: `reject_${email}_${final}` }
+    { text: '✅ Approve', callback_data: `approve_${email}_${total}` },
+    { text: '❌ Reject', callback_data: `reject_${email}_${total}` }
   ]];
+
   await sendTelegram(
-    `🛒 <b>NEW ORDER</b>\n\n👤 ${user ? user.name : 'Unknown'}\n📧 <code>${email}</code>\n💰 Order: ₹${amount}\n🎁 Reward: ₹${reward}\n⭐ Special: ₹${special}\n💵 Final: ₹${final}`,
+    `🛒 <b>NEW ORDER</b>\n\n👤 ${user ? user.name : 'Unknown'}\n📧 <code>${email}</code>\n💰 Order: ₹${amount}\n🎁 Bonus: ₹${bonus}\n💵 Total: ₹${total}\n⏰ ${new Date().toLocaleString('en-IN')}`,
     buttons
   );
+
+  if (user) {
+    user.pendingOrders = user.pendingOrders || [];
+    user.pendingOrders.push({ amount: parseFloat(amount), bonus, total, status: 'pending', time: new Date().toISOString() });
+  }
   res.json({ ok: true });
 });
 
-// ============================================
-// TELEGRAM WEBHOOK
-// ============================================
+// PENDING ORDERS
+app.post('/api/pending', (req, res) => {
+  const { email } = req.body;
+  const user = Object.values(users).find(u => u.email === email);
+  if (!user) return res.status(400).json({ ok: false, error: 'User not found' });
+  res.json({ ok: true, pending: user.pendingOrders || [] });
+});
+
+// WEBHOOK
 app.post('/api/webhook', async (req, res) => {
   try {
     const update = req.body;
     res.sendStatus(200);
 
-    // /start COMMAND — Chat ID capture
+    // /start
     if (update.message && update.message.text && update.message.text.startsWith('/start')) {
       const chatId = update.message.chat.id;
-      const text = update.message.text;
-      const parts = text.split(' ');
-      const email = parts[1];
+      const email = update.message.text.split(' ')[1];
 
       if (email && users[email]) {
         users[email].chatId = chatId;
-        await sendTelegram(
-          `✅ <b>Account Linked!</b>\n\n📧 Email: <code>${email}</code>\n👤 Name: ${users[email].name}\n\nAb aap OTP Telegram pe receive karenge.`,
-          null, chatId
-        );
-        if (users[email].otp) {
-          await sendTelegram(
-            `🔑 <b>Aapka OTP:</b> <code>${users[email].otp}</code>\n⏰ 10 min valid`,
-            null, chatId
-          );
-        }
+        await sendTelegram(`✅ <b>Account Linked!</b>\n\n📧 ${email}\n👤 ${users[email].name}\n\nAb aap OTP Telegram pe receive karenge.`, null, chatId);
+        if (users[email].otp) await sendTelegram(`🔑 <b>Aapka OTP:</b> <code>${users[email].otp}</code>`, null, chatId);
       } else {
-        await sendTelegram(
-          `👋 <b>Welcome to 666 PAY!</b>\n\nAapka Chat ID: <code>${chatId}</code>\n\nAb aap app me OTP request kar sakte ho.`,
-          null, chatId
-        );
+        await sendTelegram(`👋 <b>Welcome to 666 PAY!</b>\n\nChat ID: <code>${chatId}</code>`, null, chatId);
       }
       return;
     }
 
-    // CALLBACK QUERY (Approve / Reject)
+    // CALLBACK (Approve / Reject)
     if (update.callback_query) {
       const cb = update.callback_query;
       const data = cb.data;
@@ -246,15 +227,21 @@ app.post('/api/webhook', async (req, res) => {
         const email = parts[1];
         const amount = parseFloat(parts[2]);
         const user = users[email];
+
         if (user) {
           user.balance += amount;
           user.deposit += amount;
+          user.withdrawal = user.withdrawal || 0;
+          if (user.pendingOrders && user.pendingOrders.length > 0) user.pendingOrders.shift();
           await answerCallback(cb.id, `✅ Approved ₹${amount}`);
-          await editMessage(chatId, messageId, original + `\n\n✅ <b>APPROVED</b> — ₹${amount} added\n💰 New Balance: ₹${user.balance}\n📥 Deposit: ₹${user.deposit}`);
+          await editMessage(chatId, messageId, original + `\n\n✅ <b>APPROVED</b> — ₹${amount} added\n💰 Balance: ₹${user.balance}\n📥 Deposit: ₹${user.deposit}`);
         } else await answerCallback(cb.id, `❌ User not found`);
       } else if (data.startsWith('reject_')) {
         const parts = data.split('_');
+        const email = parts[1];
         const amount = parseFloat(parts[2]);
+        const user = users[email];
+        if (user && user.pendingOrders && user.pendingOrders.length > 0) user.pendingOrders.shift();
         await answerCallback(cb.id, `❌ Rejected`);
         await editMessage(chatId, messageId, original + `\n\n❌ <b>REJECTED</b> — ₹${amount} not added`);
       }
@@ -270,46 +257,37 @@ app.post('/api/webhook', async (req, res) => {
     if (text === '/users') {
       let list = `👥 <b>ALL USERS (${Object.keys(users).length})</b>\n\n`;
       Object.values(users).forEach((u, i) => {
-        list += `${i + 1}. <b>${u.name}</b>\n📧 <code>${u.email}</code>\n📱 <code>${u.phone}</code>\n💰 ₹${u.balance}\n📥 ₹${u.deposit} | 📤 ₹${u.withdrawal}\n\n`;
+        list += `${i + 1}. <b>${u.name}</b>\n📧 <code>${u.email}</code>\n📱 <code>${u.phone}</code>\n💰 ₹${u.balance}\n📥 ₹${u.deposit} | 📤 ₹${u.withdrawal}\n⏳ Pending: ${(u.pendingOrders || []).length}\n\n`;
       });
       await sendTelegram(list || 'No users yet');
     }
 
     if (text.startsWith('/add ')) {
-      const parts = text.split(' ');
-      if (parts.length === 3) {
-        const [, email, amt] = parts;
-        const user = Object.values(users).find(u => u.email === email || u.phone === email);
-        if (user) {
-          user.balance += parseFloat(amt);
-          user.deposit += parseFloat(amt);
-          await sendTelegram(`✅ ₹${amt} added to ${user.name}\n💰 Balance: ₹${user.balance}\n📥 Deposit: ₹${user.deposit}`);
-        } else await sendTelegram('❌ User not found');
-      }
+      const [, email, amt] = text.split(' ');
+      const user = Object.values(users).find(u => u.email === email || u.phone === email);
+      if (user) {
+        user.balance += parseFloat(amt);
+        user.deposit += parseFloat(amt);
+        await sendTelegram(`✅ ₹${amt} added to ${user.name}\n💰 Balance: ₹${user.balance}\n📥 Deposit: ₹${user.deposit}`);
+      } else await sendTelegram('❌ User not found');
     }
 
     if (text.startsWith('/minus ')) {
-      const parts = text.split(' ');
-      if (parts.length === 3) {
-        const [, email, amt] = parts;
-        const user = Object.values(users).find(u => u.email === email || u.phone === email);
-        if (user) {
-          user.balance = Math.max(0, user.balance - parseFloat(amt));
-          user.withdrawal += parseFloat(amt);
-          await sendTelegram(`➖ ₹${amt} removed from ${user.name}\n💰 Balance: ₹${user.balance}\n📤 Withdrawal: ₹${user.withdrawal}`);
-        } else await sendTelegram('❌ User not found');
-      }
+      const [, email, amt] = text.split(' ');
+      const user = Object.values(users).find(u => u.email === email || u.phone === email);
+      if (user) {
+        user.balance = Math.max(0, user.balance - parseFloat(amt));
+        user.withdrawal = (user.withdrawal || 0) + parseFloat(amt);
+        await sendTelegram(`➖ ₹${amt} removed from ${user.name}\n💰 Balance: ₹${user.balance}\n📤 Withdrawal: ₹${user.withdrawal}`);
+      } else await sendTelegram('❌ User not found');
     }
 
     if (text.startsWith('/balance ')) {
-      const parts = text.split(' ');
-      if (parts.length === 2) {
-        const [, email] = parts;
-        const user = Object.values(users).find(u => u.email === email || u.phone === email);
-        if (user) {
-          await sendTelegram(`💰 <b>${user.name}</b>\n📧 ${user.email}\n📱 ${user.phone}\n💰 Balance: ₹${user.balance}\n📥 Deposit: ₹${user.deposit}\n📤 Withdrawal: ₹${user.withdrawal}`);
-        } else await sendTelegram('❌ User not found');
-      }
+      const [, email] = text.split(' ');
+      const user = Object.values(users).find(u => u.email === email || u.phone === email);
+      if (user) {
+        await sendTelegram(`💰 <b>${user.name}</b>\n📧 ${user.email}\n📱 ${user.phone}\n💰 Balance: ₹${user.balance}\n📥 Deposit: ₹${user.deposit}\n📤 Withdrawal: ₹${user.withdrawal}`);
+      } else await sendTelegram('❌ User not found');
     }
   } catch (e) { console.error(e); }
 });
