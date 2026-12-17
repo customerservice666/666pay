@@ -11,8 +11,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #f4f6f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
     .app-container { width: 100%; max-width: 400px; background: #ffffff; min-height: 100vh; position: relative; display: flex; flex-direction: column; overflow-x: hidden; }
-    
-    /* --- UTILS & COMMON --- */
     .hidden { display: none !important; }
     .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #333; color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; transition: 0.3s; z-index: 1000; text-align: center; width: 80%; max-width: 350px; }
     .toast.show { transform: translateX(-50%) translateY(0); }
@@ -28,16 +26,12 @@
     .stat-title { text-align: center; color: #129b5e; font-size: 22px; font-weight: 600; margin: 20px 0; }
     .stat-card { background: #fff; border-radius: 15px; padding: 20px; margin: 0 20px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
     .btn-green { width: 100%; background: #129b5e; color: #fff; border: none; padding: 16px; border-radius: 25px; font-size: 18px; font-weight: 600; cursor: pointer; margin-top: 10px; box-shadow: 0 5px 15px rgba(18,155,94,0.3); }
-
-    /* --- LOGIN / REGISTER --- */
     #loginPage { background: #fff; }
     .input-group { background: #fff; border: 1px solid #e0e0e0; border-radius: 25px; display: flex; align-items: center; padding: 15px 20px; margin-bottom: 15px; }
     .input-group i { color: #555; font-size: 18px; width: 25px; }
     .input-group input { border: none; outline: none; width: 100%; font-size: 16px; margin-left: 10px; font-weight: 500; background: transparent; }
     .logo-box { width: 130px; height: 130px; background: #fff; border-radius: 25px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 40px auto; box-shadow: 0 10px 20px rgba(0,0,0,0.1); overflow: hidden; }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* --- HOME PAGE --- */
     #homePage { background: #f4f6f9; }
     .header-home { padding: 20px; display: flex; align-items: center; justify-content: space-between; }
     .user-info { display: flex; align-items: center; gap: 15px; }
@@ -45,14 +39,12 @@
     .user-text h3 { font-size: 20px; font-weight: 700; color: #111; }
     .user-text p { font-size: 13px; color: #666; display: flex; align-items: center; gap: 5px; }
     .bell-icon { font-size: 22px; color: #555; cursor: pointer; }
-
     .balance-card { margin: 0 20px; background: #129b5e; border-radius: 15px; padding: 25px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 10px 20px rgba(18,155,94,0.2); }
     .balance-card .circle1 { position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: #f5b829; border-radius: 50%; opacity: 0.9; }
     .balance-card .circle2 { position: absolute; top: 20px; right: -40px; width: 120px; height: 120px; background: #4a86e8; border-radius: 50%; opacity: 0.9; }
     .balance-card h4 { font-size: 14px; font-weight: 400; margin-bottom: 5px; opacity: 0.9; position: relative; z-index: 2; }
     .balance-card h1 { font-size: 42px; font-weight: 700; margin-bottom: 20px; position: relative; z-index: 2; }
     .balance-card .btn-detail { background: #fff; color: #111; border: none; padding: 10px 25px; border-radius: 20px; font-weight: 600; font-size: 14px; cursor: pointer; float: right; margin-top: -40px; position: relative; z-index: 10; }
-
     .deposit-withdraw { margin: 15px 20px; background: #129b5e; border-radius: 12px; display: flex; padding: 15px 10px; color: #fff; position: relative; overflow: hidden; }
     .dw-item { flex: 1; text-align: center; position: relative; z-index: 2; cursor: pointer; }
     .dw-item:first-child { border-right: 1px solid rgba(255,255,255,0.3); }
@@ -60,13 +52,11 @@
     .dw-item h3 { font-size: 20px; font-weight: 600; }
     .dw-bg1 { position: absolute; width: 80px; height: 80px; background: #4a86e8; border-radius: 50%; opacity: 0.8; top: -30px; left: -20px; }
     .dw-bg2 { position: absolute; width: 80px; height: 80px; background: #f5b829; border-radius: 50%; opacity: 0.8; bottom: -30px; right: -20px; }
-
     .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px; }
     .menu-item { background: #fff; border-radius: 12px; padding: 15px 5px; text-align: center; position: relative; cursor:pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.02);}
     .menu-item i { font-size: 22px; color: #333; margin-bottom: 8px; display: block; }
     .menu-item span { font-size: 12px; font-weight: 600; color: #333; }
     .usdt-badge { position: absolute; top: -5px; left: 50%; transform: translateX(-50%); background: #129b5e; color: #fff; font-size: 9px; padding: 2px 6px; border-radius: 10px; }
-
     .newcomer-card { margin: 20px; background: #e8eef5; border-radius: 15px; padding: 20px; cursor: pointer;}
     .newcomer-card h4 { font-size: 12px; color: #666; text-transform: uppercase; margin-bottom: 5px; }
     .newcomer-card h2 { font-size: 24px; color: #111; margin-bottom: 10px; font-weight: 700; }
@@ -75,8 +65,6 @@
     .transaction-card h3 { font-size: 18px; text-align: left; margin-bottom: 20px; font-weight: 600; }
     .transaction-card .empty { color: #333; font-weight: 600; font-size: 15px; margin-bottom: 5px; }
     .transaction-card .empty-sub { color: #999; font-size: 13px; margin-bottom: 15px; }
-
-    /* --- PAYMENT PAGE --- */
     #paymentPage { background: #f4f6f9; padding-bottom: 80px; }
     .cashback-card { margin: 0 20px 15px; background: #129b5e; border-radius: 20px; padding: 25px 20px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 10px 20px rgba(18,155,94,0.15); }
     .cashback-card .circle1 { position: absolute; top: -40px; right: -20px; width: 120px; height: 120px; background: #f5b829; border-radius: 50%; opacity: 0.95; }
@@ -89,14 +77,11 @@
     .cb-box { flex: 1; border: 1px solid rgba(255,255,255,0.4); border-radius: 10px; padding: 15px 10px; background: rgba(255,255,255,0.1); }
     .cb-box h5 { font-size: 12px; font-weight: 400; margin-bottom: 10px; opacity: 0.9; }
     .cb-box h3 { font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 5px;}
-    
     .warning-text { margin: 15px 20px; text-align: center; color: #129b5e; font-size: 13px; font-weight: 500; line-height: 1.4; }
-    
     .top-picks { display: flex; gap: 10px; margin: 15px 20px; overflow-x: auto; scrollbar-width: none; padding-bottom: 5px;}
     .top-picks::-webkit-scrollbar { display: none; }
     .pick-btn { padding: 10px 20px; border-radius: 25px; font-size: 14px; font-weight: 600; white-space: nowrap; border: none; background: #e5e7eb; color: #555; cursor:pointer;}
     .pick-btn.active { background: #129b5e; color: #fff; display: flex; align-items: center; gap: 5px;}
-    
     .order-card { margin: 0 20px 15px; background: #fff; border-radius: 15px; padding: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
     .order-details h3 { font-size: 18px; margin-bottom: 8px; font-weight: 600; color:#1e293b;}
     .order-details p { font-size: 13px; color: #64748b; margin-bottom: 4px; }
@@ -105,8 +90,6 @@
     .order-action { text-align: right; }
     .receive-btn { background: #129b5e; color: #fff; border: none; padding: 12px 25px; border-radius: 25px; font-weight: 600; font-size: 15px; cursor: pointer; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(18,155,94,0.2);}
     .final-amt { font-size: 14px; font-weight: 600; color: #1e293b;}
-
-    /* --- HISTORY / DEPOSIT --- */
     #historyPage, #depositHistoryPage, #notificationPage { background: #f4f6f9; padding-bottom: 80px; }
     .history-tabs { display: flex; background: #d1fae5; border-radius: 25px; margin: 0 20px 20px; padding: 5px; }
     .history-tab { flex: 1; padding: 12px; text-align: center; border-radius: 20px; font-weight: 600; color: #065f46; cursor: pointer; font-size:14px;}
@@ -116,8 +99,6 @@
     .filter-btn { background: #fff; border: 1px solid #e0e0e0; border-radius: 15px; padding: 10px 15px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
     .filter-btn.active { background: #d1fae5; color: #129b5e; border-color: #129b5e; }
     .no-data-box { background: #fff; border-radius: 15px; padding: 20px; text-align: center; margin: 0 20px; font-weight: 600; }
-
-    /* --- WALLET & PIN --- */
     #toolPage { text-align:center; padding:20px; padding-bottom:80px; background: #f4f6f9; }
     #addToolPage, #walletFormPage, #walletOtpPage, #createPinPage { padding:20px; background:#f4f6f9; }
     .form-card { background: #fff; border-radius: 15px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
@@ -126,8 +107,6 @@
     .phone-input-group input { border: none; outline: none; width: 100%; font-size: 16px; }
     .pin-box { width: 40px; height: 45px; border: 1px solid #ccc; border-radius: 8px; text-align: center; font-size: 20px; margin: 0 2px; outline: none; background: #fff; color: #333; -webkit-text-security: disc;}
     .pin-box:focus { border-color: #129b5e; }
-
-    /* --- NEW WALLET UI --- */
     .wallet-tabs { display: flex; background: #fff; border-radius: 25px; margin: 0 20px 20px; border: 1px solid #e0e0e0; overflow: hidden; }
     .wallet-tab { flex: 1; padding: 15px; text-align: center; font-weight: 600; color: #555; cursor: pointer; font-size: 14px; }
     .wallet-tab.active { background: #129b5e; color: #fff; }
@@ -140,7 +119,6 @@
     .bonus-tag { background: #f5b829; color: #fff; font-size: 9px; padding: 2px 6px; border-radius: 10px; font-weight: 600; }
     .wallet-item-right { font-size: 12px; color: #129b5e; font-weight: 600; }
     .wallet-item.active-border { border: 1.5px solid #129b5e; background: #e6f4ea; }
-
     .active-tool-card { background: linear-gradient(135deg, #129b5e 0%, #0d7a49 100%); border-radius: 15px; padding: 20px; margin-bottom: 15px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 5px 15px rgba(18,155,94,0.3); }
     .active-tool-card::before { content: ''; position: absolute; top: -20px; right: 20px; width: 100px; height: 100px; background: rgba(255,255,255,0.1); border-radius: 50%; }
     .active-tool-card::after { content: ''; position: absolute; bottom: -30px; right: -20px; width: 100px; height: 100px; background: #4a86e8; border-radius: 50%; opacity: 0.8; z-index: 1; }
@@ -150,8 +128,6 @@
     .tool-name { font-size: 18px; font-weight: 600; margin-bottom: 5px; position: relative; z-index: 5; }
     .tool-upi { font-size: 13px; opacity: 0.9; margin-bottom: 15px; position: relative; z-index: 5; }
     .tool-range { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 12px; font-size: 12px; border: 1px solid rgba(255,255,255,0.2); position: relative; z-index: 5; display: flex; justify-content: space-between; }
-
-    /* --- TASK PAGE --- */
     #taskPage { background: #f4f6f9; padding-bottom: 80px;}
     .task-tabs { display: flex; background: #e6f4ea; border-radius: 25px; margin: 0 20px 20px; padding: 5px; border: 1px solid #cce8d5;}
     .task-tab { flex: 1; padding: 12px; text-align: center; border-radius: 20px; font-weight: 600; color: #129b5e; cursor: pointer; font-size: 13px; }
@@ -170,8 +146,6 @@
     .task-btn-green { background: #129b5e; color: #fff; padding: 8px 20px; border-radius: 20px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
     .task-btn-light { background: #a7f3d0; color: #065f46; padding: 8px 20px; border-radius: 20px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
     .task-btn-gray { background: #e5e7eb; color: #666; padding: 8px 20px; border-radius: 20px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
-
-    /* --- STATISTICS --- */
     #statisticsPage { background: #f4f6f9; padding-bottom: 80px; }
     .stat-grid-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
     .stat-item { background: #f9fafb; border-radius: 10px; padding: 15px; }
@@ -181,8 +155,6 @@
     .btn-selling { width: calc(100% - 40px); margin: 20px; padding: 16px; border-radius: 25px; font-size: 16px; font-weight: 600; border: none; color: #fff; cursor: pointer; }
     .btn-closed { background: #f5b829; box-shadow: 0 5px 15px rgba(245,184,41,0.3); color: #121212;}
     .btn-started { background: #129b5e; box-shadow: 0 5px 15px rgba(18,155,94,0.3); }
-
-    /* --- MY PAGE --- */
     #myPage { background: #f4f6f9; }
     .my-asset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .my-asset-box { background: #e6f4ea; border-radius: 10px; padding: 15px; display: flex; align-items: center; gap: 10px; }
@@ -190,8 +162,6 @@
     .my-menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
     .my-menu-item { text-align: center; cursor: pointer; }
     .my-menu-icon { width: 50px; height: 50px; background: #e6f4ea; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-size: 20px; color: #333; }
-
-    /* --- TEAM PAGES --- */
     .team-card { margin: 0 20px 20px; background: #129b5e; border-radius: 15px; padding: 20px; color: #fff; text-align: center; }
     .team-card h2 { font-size: 36px; font-weight: 700; margin-bottom: 20px; }
     .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -211,7 +181,7 @@
 
 <div class="toast" id="toast">Message</div>
 
-<!-- ================= 1. LOGIN PAGE ================= -->
+<!-- LOGIN -->
 <div class="app-container" id="loginPage">
   <div style="padding: 30px 20px;">
     <div class="logo-box">
@@ -227,7 +197,7 @@
   </div>
 </div>
 
-<!-- ================= 2. REGISTER (No password) ================= -->
+<!-- REGISTER -->
 <div class="app-container hidden" id="registerPage" style="padding: 20px; background:#fff;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('loginPage')"></i> Register</div>
   <div class="input-group" style="border-color:#129b5e"><i class="fa-regular fa-user"></i><input type="text" id="regName" placeholder="Full Name"></div>
@@ -237,7 +207,7 @@
   <button class="btn-green" onclick="handleRegister()">Register & Get OTP</button>
 </div>
 
-<!-- ================= 3. FORGOT & OTP ================= -->
+<!-- FORGOT & OTP -->
 <div class="app-container hidden" id="resetPage" style="padding: 20px; background:#fff;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('loginPage')"></i> Forgot Password</div>
   <div class="input-group" style="border-color:#129b5e; padding: 20px;"><i class="fa-regular fa-envelope"></i><input type="email" id="forgotEmail" placeholder="Registered Email"></div>
@@ -251,7 +221,7 @@
   <button class="btn-green" onclick="handleVerifyOTP()">Verify OTP</button>
 </div>
 
-<!-- ================= 4. HOME PAGE ================= -->
+<!-- HOME -->
 <div class="app-container hidden" id="homePage">
   <div class="header-home">
     <div class="user-info">
@@ -263,7 +233,6 @@
     </div>
     <i class="fa-regular fa-bell bell-icon" onclick="showPage('notificationPage')"></i>
   </div>
-
   <div class="balance-card">
     <div class="circle1"></div>
     <div class="circle2"></div>
@@ -271,7 +240,6 @@
     <h1>₹<span id="liveBalance">0</span></h1>
     <button class="btn-detail" onclick="showPage('historyPage')">Detail</button>
   </div>
-
   <div class="deposit-withdraw">
     <div class="dw-bg1"></div>
     <div class="dw-bg2"></div>
@@ -284,7 +252,6 @@
       <h3>₹ <span id="liveWithdraw">0</span></h3>
     </div>
   </div>
-
   <div class="menu-grid">
     <div class="menu-item">
       <div class="usdt-badge">111.5INR</div>
@@ -295,7 +262,6 @@
     <div class="menu-item" onclick="showPage('teamPage')"><i class="fa-solid fa-user-plus"></i><span>Team</span></div>
     <div class="menu-item" onclick="showPage('historyPage')"><i class="fa-solid fa-clipboard-list"></i><span>Order</span></div>
   </div>
-
   <div class="newcomer-card" onclick="showPage('taskPage')">
     <div style="display:flex; justify-content:space-between; align-items:flex-start;">
       <h4>NEWCOMER REWARDS</h4>
@@ -304,7 +270,6 @@
     <h2>Not started</h2>
     <p>You need to complete at least one order to start.</p>
   </div>
-
   <div class="transaction-card" style="padding-bottom: 80px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
       <h3 style="margin-bottom:0;">Transactions</h3>
@@ -314,7 +279,6 @@
     <div class="empty-sub">Top up now and start the game!</div>
     <button class="btn-green" style="max-width:150px; padding:12px; font-size:14px; margin: 0 auto;" onclick="showPage('paymentPage')">Top up now</button>
   </div>
-
   <div class="bottom-nav">
     <div class="nav-item active" onclick="showPage('homePage')"><i class="fa-solid fa-house"></i>Home</div>
     <div class="nav-item" onclick="showPage('paymentPage')"><i class="fa-solid fa-credit-card"></i>Payment</div>
@@ -324,7 +288,7 @@
   </div>
 </div>
 
-<!-- ================= 5. NOTIFICATION PAGE ================= -->
+<!-- NOTIFICATION -->
 <div class="app-container hidden" id="notificationPage" style="background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('homePage')"></i> Notifications</div>
   <div style="text-align:center; margin-top:50px; color:#888;">
@@ -334,47 +298,27 @@
   </div>
 </div>
 
-<!-- ================= 6. PAYMENT PAGE ================= -->
+<!-- PAYMENT -->
 <div class="app-container hidden" id="paymentPage">
   <div class="stat-title">Payment</div>
-  
   <div class="cashback-card">
     <div class="circle1"></div>
     <div class="circle2"></div>
     <div class="bars">
-      <div style="height: 20px;"></div>
-      <div style="height: 35px;"></div>
-      <div style="height: 50px;"></div>
-      <div style="height: 60px;"></div>
-      <div style="height: 40px;"></div>
-      <div style="height: 30px;"></div>
+      <div style="height: 20px;"></div><div style="height: 35px;"></div><div style="height: 50px;"></div>
+      <div style="height: 60px;"></div><div style="height: 40px;"></div><div style="height: 30px;"></div>
     </div>
-    
     <h4>Cashback</h4>
     <h1>4.5%</h1>
-    
     <div class="cb-stats">
-      <div class="cb-box" style="flex: 1.5;">
-        <h5>Balance</h5>
-        <h3>₹<span id="payBalance">0</span></h3>
-      </div>
+      <div class="cb-box" style="flex: 1.5;"><h5>Balance</h5><h3>₹<span id="payBalance">0</span></h3></div>
       <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
-        <div class="cb-box" style="padding: 10px;">
-          <h5 style="margin-bottom: 5px;">Reward</h5>
-          <h3 style="font-size: 18px;">₹0</h3>
-        </div>
-        <div class="cb-box" style="padding: 10px;">
-          <h5 style="margin-bottom: 5px;">Pending</h5>
-          <h3 style="font-size: 18px;">₹0</h3>
-        </div>
+        <div class="cb-box" style="padding: 10px;"><h5 style="margin-bottom: 5px;">Reward</h5><h3 style="font-size: 18px;">₹0</h3></div>
+        <div class="cb-box" style="padding: 10px;"><h5 style="margin-bottom: 5px;">Pending</h5><h3 style="font-size: 18px;">₹0</h3></div>
       </div>
     </div>
   </div>
-
-  <div class="warning-text">
-    <i class="fa-solid fa-triangle-exclamation"></i> Please use Freecharge or Phonepe or Mobikwik or Paytm or MoneyView wallet for payment!
-  </div>
-
+  <div class="warning-text"><i class="fa-solid fa-triangle-exclamation"></i> Please use Freecharge or Phonepe or Mobikwik or Paytm or MoneyView wallet for payment!</div>
   <div class="top-picks" id="topPicksContainer">
     <button class="pick-btn active" onclick="renderOrders('top')">Top Picks <i class="fa-solid fa-sort"></i></button>
     <button class="pick-btn" onclick="renderOrders('100-499')">100-499</button>
@@ -383,9 +327,7 @@
     <button class="pick-btn" onclick="renderOrders('5000-9999')">5000-9999</button>
     <button class="pick-btn" onclick="renderOrders('10000-50000')">10000-50000</button>
   </div>
-
   <div id="ordersList"></div>
-
   <div class="bottom-nav">
     <div class="nav-item" onclick="showPage('homePage')"><i class="fa-solid fa-house"></i>Home</div>
     <div class="nav-item active" onclick="showPage('paymentPage')"><i class="fa-solid fa-credit-card"></i>Payment</div>
@@ -395,7 +337,7 @@
   </div>
 </div>
 
-<!-- ================= 7. HISTORY (Receive/Purchase) ================= -->
+<!-- HISTORY -->
 <div class="app-container hidden" id="historyPage">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('homePage')"></i> Payment History</div>
   <div class="history-tabs">
@@ -406,7 +348,7 @@
   <div id="historyContent-purchase" class="hidden"><p class="history-empty">No more data</p></div>
 </div>
 
-<!-- ================= 8. DEPOSIT HISTORY ================= -->
+<!-- DEPOSIT HISTORY -->
 <div class="app-container hidden" id="depositHistoryPage">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('homePage')"></i> Deposit / Withdrawal</div>
   <div class="filter-row">
@@ -419,12 +361,11 @@
   <div class="no-data-box">No orders</div>
 </div>
 
-<!-- ================= 9. TOOL (WALLET & PIN) ================= -->
+<!-- TOOL -->
 <div class="app-container hidden" id="toolPage">
   <div class="stat-title">Tool</div>
   <div id="activeToolsList" style="padding: 0 20px;"></div>
   <button class="btn-green" style="margin: 20px; width: calc(100% - 40px);" onclick="checkPinBeforeTool()">Add</button>
-  
   <div class="bottom-nav">
     <div class="nav-item" onclick="showPage('homePage')"><i class="fa-solid fa-house"></i>Home</div>
     <div class="nav-item" onclick="showPage('paymentPage')"><i class="fa-solid fa-credit-card"></i>Payment</div>
@@ -434,20 +375,18 @@
   </div>
 </div>
 
-<!-- ================= ADD TOOL (LIST OF APPS) ================= -->
+<!-- ADD TOOL -->
 <div class="app-container hidden" id="addToolPage">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('toolPage')"></i> Add Tool</div>
   <div style="text-align:center; font-size:20px; font-weight:600; color:#129b5e; margin-bottom:20px;">Choose your payment</div>
-  
   <div class="wallet-tabs">
     <div class="wallet-tab active" id="tabPersonal" onclick="switchWalletTab('Personal')">Personal</div>
     <div class="wallet-tab" id="tabBusiness" onclick="switchWalletTab('Business')">Business</div>
   </div>
-
   <div class="wallet-list" id="walletAppList"></div>
 </div>
 
-<!-- ================= CREATE PIN PAGE ================= -->
+<!-- CREATE PIN -->
 <div class="app-container hidden" id="createPinPage">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('toolPage')"></i> Create Pin</div>
   <div style="text-align:center; margin: 20px 0;">
@@ -478,22 +417,19 @@
   </div>
 </div>
 
-<!-- ================= WALLET FORM (PHONE & OTP) ================= -->
+<!-- WALLET FORM -->
 <div class="app-container hidden" id="walletFormPage">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('addToolPage')"></i> Wallet</div>
-  
   <div style="margin: 0 20px 20px;">
     <h3 style="color: #129b5e; font-size: 18px; margin-bottom: 15px;">Create <span id="displayWalletName">Wallet</span></h3>
-    <div class="form-card" style="background:#fff; padding:20px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+    <div class="form-card">
       <p style="font-weight: 600; margin-bottom: 10px;">Let's get started!</p>
       <p style="font-size: 13px; color: #666; margin-bottom: 20px;">Please complete the form below based on your wallet information.</p>
-      
       <label style="font-size: 13px; font-weight: 600; color: #129b5e; margin-bottom: 5px; display:block;">Your Phone</label>
       <div class="phone-input-group" style="margin-bottom: 15px;">
         <span>+91</span>
         <input type="tel" id="walletPhone" placeholder="Enter phone number" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
       </div>
-
       <label style="font-size: 13px; font-weight: 600; color: #129b5e; margin-bottom: 5px; display:block;">Gmail Address (For OTP)</label>
       <div class="phone-input-group" style="margin-bottom: 15px;">
         <i class="fa-regular fa-envelope" style="margin-right:10px; color:#888;"></i>
@@ -509,14 +445,12 @@
   <div style="margin: 0 20px;">
     <h3 style="color: #129b5e; text-align:center; margin-bottom:10px;">Verify OTP</h3>
     <p style="text-align:center; color:#666; margin-bottom:20px;">Enter OTP sent to your Gmail</p>
-    <div class="phone-input-group">
-      <input type="tel" id="walletOtpInput" placeholder="Enter 6-digit OTP" maxlength="6">
-    </div>
+    <div class="phone-input-group"><input type="tel" id="walletOtpInput" placeholder="Enter 6-digit OTP" maxlength="6"></div>
     <button class="btn-green" onclick="verifyWalletOTP()">Verify & Add Wallet</button>
   </div>
 </div>
 
-<!-- ================= 10. STATISTICS ================= -->
+<!-- STATISTICS -->
 <div class="app-container hidden" id="statisticsPage">
   <div class="stat-title">Statistics</div>
   <div class="stat-card">
@@ -524,25 +458,12 @@
       <div style="width:4px; height:16px; background:#129b5e; border-radius:2px;"></div> Statistics (<span id="currentDateDisplay"></span>)
     </div>
     <div class="stat-grid-box">
-      <div class="stat-item">
-        <div class="top"><i class="fa-solid fa-wallet bg-blue" style="background:#6366f1;"></i> Balance</div>
-        <h4>₹ <span id="statBalance">0.00</span></h4>
-      </div>
-      <div class="stat-item">
-        <div class="top"><i class="fa-solid fa-dollar-sign bg-yellow" style="background:#f5b829;"></i> Sell</div>
-        <h4>₹ <span id="statSell">0.00</span></h4>
-      </div>
-      <div class="stat-item">
-        <div class="top"><i class="fa-solid fa-arrow-down bg-green" style="background:#129b5e;"></i> Deposit</div>
-        <h4>₹ <span id="statDeposit">0.00</span></h4>
-      </div>
-      <div class="stat-item">
-        <div class="top"><i class="fa-solid fa-percent bg-red" style="background:#f43f5e;"></i> Commission</div>
-        <h4>₹ <span id="statCommission">0.00</span></h4>
-      </div>
+      <div class="stat-item"><div class="top"><i class="fa-solid fa-wallet" style="background:#6366f1;"></i> Balance</div><h4>₹ <span id="statBalance">0.00</span></h4></div>
+      <div class="stat-item"><div class="top"><i class="fa-solid fa-dollar-sign" style="background:#f5b829;"></i> Sell</div><h4>₹ <span id="statSell">0.00</span></h4></div>
+      <div class="stat-item"><div class="top"><i class="fa-solid fa-arrow-down" style="background:#129b5e;"></i> Deposit</div><h4>₹ <span id="statDeposit">0.00</span></h4></div>
+      <div class="stat-item"><div class="top"><i class="fa-solid fa-percent" style="background:#f43f5e;"></i> Commission</div><h4>₹ <span id="statCommission">0.00</span></h4></div>
     </div>
   </div>
-
   <div class="stat-card">
     <div style="display:flex; align-items:center; gap:5px; font-size:16px; font-weight:600; margin-bottom:15px;">
       <div style="width:4px; height:16px; background:#129b5e; border-radius:2px;"></div> Payment
@@ -557,9 +478,7 @@
       <div class="stat-item"><div class="top">Estimated Income</div><h4>₹ 0.00</h4></div>
     </div>
   </div>
-
   <button id="sellingBtn" class="btn-selling btn-closed" onclick="toggleSelling()">Closed Selling</button>
-
   <div class="bottom-nav">
     <div class="nav-item" onclick="showPage('homePage')"><i class="fa-solid fa-house"></i>Home</div>
     <div class="nav-item" onclick="showPage('paymentPage')"><i class="fa-solid fa-credit-card"></i>Payment</div>
@@ -569,7 +488,7 @@
   </div>
 </div>
 
-<!-- ================= 11. MY PAGE ================= -->
+<!-- MY PAGE -->
 <div class="app-container hidden" id="myPage">
   <div class="stat-title">My Asset</div>
   <div class="stat-card">
@@ -577,30 +496,16 @@
       <div class="my-asset-box"><div class="my-asset-icon"><i class="fa-solid fa-wallet"></i></div><div><p style="font-size:12px;">Deposit</p><h4>₹ <span id="myDeposit">0</span></h4></div></div>
       <div class="my-asset-box"><div class="my-asset-icon"><i class="fa-solid fa-money-bill"></i></div><div><p style="font-size:12px;">Withdraw</p><h4>₹ <span id="myWithdraw">0</span></h4></div></div>
     </div>
-    
     <div class="my-menu-grid">
-      <div class="my-menu-item" onclick="showPage('toolPage')">
-        <div class="my-menu-icon"><i class="fa-solid fa-wallet"></i></div><span>Wallet</span>
-      </div>
-      <div class="my-menu-item" onclick="showPage('integralPage')">
-        <div class="my-menu-icon"><i class="fa-solid fa-coins"></i></div><span>Integral</span>
-      </div>
-      <div class="my-menu-item" onclick="showPage('servicePage')">
-        <div class="my-menu-icon"><i class="fa-solid fa-headset"></i></div><span>Service</span>
-      </div>
-      <div class="my-menu-item" onclick="showPage('messagePage')">
-        <div class="my-menu-icon"><i class="fa-solid fa-comment-dots"></i></div><span>Message</span>
-      </div>
-      <div class="my-menu-item" onclick="showPage('pinPage')">
-        <div class="my-menu-icon"><i class="fa-solid fa-shield-halved"></i></div><span>Pin</span>
-      </div>
-      <div class="my-menu-item" onclick="showPage('tutorialPage')">
-        <div class="my-menu-icon"><i class="fa-solid fa-book-open"></i></div><span>Tutorial</span>
-      </div>
+      <div class="my-menu-item" onclick="showPage('toolPage')"><div class="my-menu-icon"><i class="fa-solid fa-wallet"></i></div><span>Wallet</span></div>
+      <div class="my-menu-item" onclick="showPage('integralPage')"><div class="my-menu-icon"><i class="fa-solid fa-coins"></i></div><span>Integral</span></div>
+      <div class="my-menu-item" onclick="showPage('servicePage')"><div class="my-menu-icon"><i class="fa-solid fa-headset"></i></div><span>Service</span></div>
+      <div class="my-menu-item" onclick="showPage('messagePage')"><div class="my-menu-icon"><i class="fa-solid fa-comment-dots"></i></div><span>Message</span></div>
+      <div class="my-menu-item" onclick="showPage('pinPage')"><div class="my-menu-icon"><i class="fa-solid fa-shield-halved"></i></div><span>Pin</span></div>
+      <div class="my-menu-item" onclick="showPage('tutorialPage')"><div class="my-menu-icon"><i class="fa-solid fa-book-open"></i></div><span>Tutorial</span></div>
     </div>
   </div>
   <button class="btn-green" style="width: calc(100% - 40px); margin: 0 20px;" onclick="handleLogout()">Logout</button>
-
   <div class="bottom-nav">
     <div class="nav-item" onclick="showPage('homePage')"><i class="fa-solid fa-house"></i>Home</div>
     <div class="nav-item" onclick="showPage('paymentPage')"><i class="fa-solid fa-credit-card"></i>Payment</div>
@@ -610,138 +515,55 @@
   </div>
 </div>
 
-<!-- ================= 12. TASK REWARDS PAGE ================= -->
+<!-- TASK -->
 <div class="app-container hidden" id="taskPage">
-  <div class="back-header" style="justify-content:center; border-bottom:none; margin-bottom:5px;">
+  <div class="back-header" style="justify-content:center;">
     <i class="fa-solid fa-arrow-left" style="position:absolute; left:20px;" onclick="showPage('homePage')"></i> Task Rewards
   </div>
   <p style="text-align:center; color:#666; font-size:14px; margin-bottom:20px;">Earn tokens by completing tasks</p>
-  
   <div class="task-tabs">
     <div class="task-tab active" onclick="switchTaskTab('newbie', this)">Newbie Tasks</div>
     <div class="task-tab" onclick="switchTaskTab('team', this)">Team Growth</div>
     <div class="task-tab" onclick="switchTaskTab('daily', this)">Daily Tasks</div>
   </div>
-
   <div id="taskContent-newbie">
     <div class="task-card-white">
       <span class="task-tag-green">•NEWBIE</span>
-      <div class="task-progress">
-        <div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div>
-        <span>0 / 3000</span>
-      </div>
+      <div class="task-progress"><div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div><span>0 / 3000</span></div>
       <div class="task-title">New Member Tasks</div>
       <div class="task-desc">Register and start trading. Once your total trading amount reaches 3000.</div>
-      <div class="task-footer">
-        <div class="task-star"><i class="fa-solid fa-star"></i> 150</div>
-        <button class="task-btn-light">Not Started</button>
-      </div>
+      <div class="task-footer"><div class="task-star"><i class="fa-solid fa-star"></i> 150</div><button class="task-btn-light">Not Started</button></div>
     </div>
-
     <div class="task-card-white">
       <span class="task-tag-green">•NEWBIE</span>
-      <div class="task-progress">
-        <div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div>
-        <span>0 / 1</span>
-      </div>
+      <div class="task-progress"><div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div><span>0 / 1</span></div>
       <div class="task-title">Bind Wallet Type Paytm Business Reward</div>
       <div class="task-desc">You can get rewards by binding your Paytm Business wallet.</div>
-      <div class="task-footer">
-        <div class="task-star"><i class="fa-solid fa-star"></i> 50</div>
-        <button class="task-btn-light" onclick="showPage('toolPage')">Go to Bind</button>
-      </div>
-    </div>
-
-    <div class="task-card-white">
-      <span class="task-tag-green">•NEWBIE</span>
-      <div class="task-progress">
-        <div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div>
-        <span>0 / 1</span>
-      </div>
-      <div class="task-title">Bind Wallet Type Mobikwik Reward</div>
-      <div class="task-desc">You can get rewards by binding your Mobikwik wallet.</div>
-      <div class="task-footer">
-        <div class="task-star"><i class="fa-solid fa-star"></i> 15</div>
-        <button class="task-btn-light" onclick="showPage('toolPage')">Go to Bind</button>
-      </div>
-    </div>
-
-    <div class="task-card-white">
-      <span class="task-tag-green">•NEWBIE</span>
-      <div class="task-progress">
-        <div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div>
-        <span>0 / 1</span>
-      </div>
-      <div class="task-title">Bind Wallet Type Freecharge Reward</div>
-      <div class="task-desc">You can get rewards by binding your Freecharge wallet.</div>
-      <div class="task-footer">
-        <div class="task-star"><i class="fa-solid fa-star"></i> 10</div>
-        <button class="task-btn-light" onclick="showPage('toolPage')">Go to Bind</button>
-      </div>
-    </div>
-
-    <div class="task-card-white">
-      <span class="task-tag-green">•NEWBIE</span>
-      <div class="task-progress">
-        <div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div>
-        <span>0 / 1</span>
-      </div>
-      <div class="task-title">Bind Wallet Type Google Reward</div>
-      <div class="task-desc">You can get rewards by binding your google wallet.</div>
-      <div class="task-footer">
-        <div class="task-star"><i class="fa-solid fa-star"></i> 30</div>
-        <button class="task-btn-light" onclick="showPage('toolPage')">Go to Bind</button>
-      </div>
+      <div class="task-footer"><div class="task-star"><i class="fa-solid fa-star"></i> 50</div><button class="task-btn-light" onclick="showPage('toolPage')">Go to Bind</button></div>
     </div>
   </div>
-
   <div id="taskContent-team" class="hidden">
     <div class="task-card-white">
       <span class="task-tag-green" style="color:#8b5cf6;">•INVITE</span>
       <div style="text-align:right; font-size:12px; color:#666; margin-bottom:10px;">0 invited</div>
       <div class="task-desc">Invite your friends to trade! When each referred user reaches 20000 in total trading amount and get reward 200 automatically</div>
-      <div class="task-footer">
-        <div class="task-star"><i class="fa-solid fa-star"></i> 0</div>
-        <button class="task-btn-green" onclick="showPage('teamPage')">Invite</button>
-      </div>
+      <div class="task-footer"><div class="task-star"><i class="fa-solid fa-star"></i> 0</div><button class="task-btn-green" onclick="showPage('teamPage')">Invite</button></div>
     </div>
   </div>
-
   <div id="taskContent-daily" class="hidden">
     <div class="task-card-white">
-      <span class="task-tag-yellow">•YESTERDAY</span>
-      <div class="task-progress">
-        <div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div>
-        <span>0 / 100000</span>
-      </div>
-      <div class="task-title">Daily Incentive Bonus 2026-12-10</div>
-      <div class="task-desc">Participate in daily trading activities. Depending on your total daily trading amount, you can claim rewards the next day according to the configured rules.</div>
-      <div class="task-footer">
-        <div class="task-star"><i class="fa-solid fa-star"></i> 0</div>
-        <button class="task-btn-gray">Unfinished</button>
-      </div>
-    </div>
-    
-    <div class="task-card-white">
       <span class="task-tag-yellow">•TODAY</span>
-      <div class="task-progress">
-        <div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div>
-        <span>0 / 100000</span>
-      </div>
-      <div class="task-title">Daily Incentive Bonus 2026-12-11</div>
-      <div class="task-desc">Participate in daily trading activities. Depending on your total daily trading amount, you can claim rewards the next day according to the configured rules.</div>
-      <div class="task-footer">
-        <div class="task-star"><i class="fa-solid fa-star"></i> 0</div>
-        <button class="task-btn-green">In Progress</button>
-      </div>
+      <div class="task-progress"><div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div><span>0 / 100000</span></div>
+      <div class="task-title">Daily Incentive Bonus</div>
+      <div class="task-desc">Participate in daily trading activities.</div>
+      <div class="task-footer"><div class="task-star"><i class="fa-solid fa-star"></i> 0</div><button class="task-btn-green">In Progress</button></div>
     </div>
   </div>
 </div>
 
-<!-- ================= 13. TEAM PAGE ================= -->
+<!-- TEAM -->
 <div class="app-container hidden" id="teamPage">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('homePage')"></i> Team</div>
-  
   <div class="team-card">
     <p style="font-size:14px; opacity:0.9;">My Total Commissions:</p>
     <h2>+0.00</h2>
@@ -752,30 +574,17 @@
       <div class="team-box"><p>Total Team Deposit</p><h4>+0.00</h4></div>
     </div>
   </div>
-
   <div class="invite-card">
     <div class="invite-header">Invitation</div>
-    <div class="invite-link">
-      <span>Link</span>
-      <span id="teamReferralCode">IGyAuV <i class="fa-regular fa-copy" style="margin-left:5px;"></i></span>
-    </div>
+    <div class="invite-link"><span>Link</span><span id="teamReferralCode">IGyAuV <i class="fa-regular fa-copy"></i></span></div>
     <div class="invite-body">
       <p style="text-align:center; font-weight:600; margin-bottom:15px;">New Team Members:</p>
-      <div class="team-grid" style="margin-bottom:15px;">
-        <div class="team-box" style="background:#e6f4ea; color:#129b5e;">
-          <h4 style="font-size:20px; margin-bottom:10px;">Level.B</h4>
-          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span>Today:</span> <span>0</span></div>
-          <div style="display:flex; justify-content:space-between; font-size:12px;"><span>Yesterday:</span> <span>0</span></div>
-        </div>
-        <div class="team-box" style="background:#e6f4ea; color:#129b5e;">
-          <h4 style="font-size:20px; margin-bottom:10px;">Level.C</h4>
-          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span>Today:</span> <span>0</span></div>
-          <div style="display:flex; justify-content:space-between; font-size:12px;"><span>Yesterday:</span> <span>0</span></div>
-        </div>
+      <div class="team-grid">
+        <div class="team-box" style="background:#e6f4ea; color:#129b5e;"><h4>Level.B</h4><div style="display:flex; justify-content:space-between; font-size:12px;"><span>Today:</span> <span>0</span></div></div>
+        <div class="team-box" style="background:#e6f4ea; color:#129b5e;"><h4>Level.C</h4><div style="display:flex; justify-content:space-between; font-size:12px;"><span>Today:</span> <span>0</span></div></div>
       </div>
     </div>
   </div>
-
   <div class="stat-card">
     <h3 style="font-size:18px; font-weight:600; margin-bottom:15px;">Share APP to</h3>
     <div class="share-grid">
@@ -787,90 +596,58 @@
   </div>
 </div>
 
-<!-- ================= 14. OTHER PAGES ================= -->
-<div class="app-container hidden" id="messagePage" style="padding: 20px; background:#f4f6f9;">
+<!-- OTHER PAGES -->
+<div class="app-container hidden" id="messagePage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Message</div>
-  <div class="task-tabs">
-    <div class="task-tab active">Unread</div>
-    <div class="task-tab">All</div>
-  </div>
+  <div class="task-tabs"><div class="task-tab active">Unread</div><div class="task-tab">All</div></div>
 </div>
 
-<div class="app-container hidden" id="tutorialPage" style="padding: 20px; background:#f4f6f9;">
+<div class="app-container hidden" id="tutorialPage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Tutorial</div>
-  <div class="list-item" style="background:#fff; border-radius:10px; padding:15px; display:flex; align-items: center; gap:15px;">
+  <div style="background:#fff; border-radius:10px; padding:15px; display:flex; align-items:center; gap:15px;">
     <div style="width:50px; height:50px; background:#e6f4ea; border-radius:8px; display:flex; justify-content:center; align-items:center; color:#129b5e; font-size:20px;"><i class="fa-solid fa-circle-notch"></i></div>
-    <div style="color:#333;"><h4>Add UPI Wallet</h4><p style="font-size:12px; color:#888;">2026-08-20 11:38:27</p></div>
+    <div><h4>Add UPI Wallet</h4><p style="font-size:12px; color:#888;">2026-08-20 11:38:27</p></div>
   </div>
 </div>
 
-<div class="app-container hidden" id="servicePage" style="padding: 20px; background:#f4f6f9;">
+<div class="app-container hidden" id="servicePage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Service</div>
-  <div class="list-item" style="background:#fff; border-radius:10px; padding:15px; display:flex; align-items: center; gap:15px;">
+  <div style="background:#fff; border-radius:10px; padding:15px; display:flex; align-items:center; gap:15px;">
     <div style="width:50px; height:50px; background:#e6f4ea; border-radius:50%; display:flex; justify-content:center; align-items:center; color:#129b5e; font-size:20px;"><i class="fa-solid fa-headset"></i></div>
-    <div style="color:#333; flex:1;"><h4>CustomerService</h4><p style="font-size:12px; color:#888;">OnlineCustomerService</p></div>
-    <button class="contact-btn" style="background:#129b5e; color:#fff; border:none; padding:8px 15px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;" onclick="window.open('https://t.me/YourSupportID', '_blank')">Contact</button>
+    <div style="flex:1;"><h4>CustomerService</h4><p style="font-size:12px; color:#888;">OnlineCustomerService</p></div>
+    <button style="background:#129b5e; color:#fff; border:none; padding:8px 15px; border-radius:8px; font-size:12px; font-weight:600;" onclick="window.open('https://t.me/YourSupportID', '_blank')">Contact</button>
   </div>
 </div>
 
-<div class="app-container hidden" id="integralPage" style="padding: 20px; background:#f4f6f9;">
+<div class="app-container hidden" id="integralPage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Score</div>
   <div class="stat-card" style="background:#fff; padding:20px; border-radius:15px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-      <div>
-        <p style="font-size:14px; color:#888;">You have Score</p>
-        <h2 style="font-size:32px; font-weight:700; color:#129b5e;">30.00</h2>
-      </div>
-      <div style="text-align:right;">
-        <p style="font-size:14px; color:#129b5e; font-weight:600;">Change</p>
-        <div style="margin-top:5px; font-size:20px;">💰💵</div>
-      </div>
+      <div><p style="font-size:14px; color:#888;">You have Score</p><h2 style="font-size:32px; font-weight:700; color:#129b5e;">30.00</h2></div>
+      <div style="text-align:right;"><p style="font-size:14px; color:#129b5e; font-weight:600;">Change</p><div style="margin-top:5px; font-size:20px;">💰💵</div></div>
     </div>
     <div style="display:flex; gap:10px;">
-      <button style="flex:1; padding:12px; border-radius:10px; border:none; background:#129b5e; color:#fff; font-weight:600; cursor:pointer;">Into</button>
-      <button style="flex:1; padding:12px; border-radius:10px; border:none; background:#d1fae5; color:#065f46; font-weight:600; cursor:pointer;" onclick="rollOutMoney()">Roll out</button>
+      <button style="flex:1; padding:12px; border-radius:10px; border:none; background:#129b5e; color:#fff; font-weight:600;">Into</button>
+      <button style="flex:1; padding:12px; border-radius:10px; border:none; background:#d1fae5; color:#065f46; font-weight:600;" onclick="rollOutMoney()">Roll out</button>
     </div>
   </div>
 </div>
 
-<!-- ================= PIN UPDATE PAGE ================= -->
-<div class="app-container hidden" id="pinPage" style="padding: 20px; background:#f4f6f9;">
+<div class="app-container hidden" id="pinPage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Pin Code</div>
-  <div style="text-align:center; margin: 30px 0;">
-    <i class="fa-solid fa-gear" style="font-size:80px; color:#129b5e;"></i>
-    <h3 style="color:#129b5e; margin-top:20px;">Update Your Pin</h3>
-  </div>
-  
+  <div style="text-align:center; margin:30px 0;"><i class="fa-solid fa-gear" style="font-size:80px; color:#129b5e;"></i><h3 style="color:#129b5e; margin-top:20px;">Update Your Pin</h3></div>
   <p style="color:#129b5e; font-size:14px; margin-bottom:10px;">Old Pin</p>
   <div style="display:flex; justify-content:center; margin-bottom:20px;" id="oldPinBoxes">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
   </div>
-  
   <p style="color:#129b5e; font-size:14px; margin-bottom:10px;">New Pin</p>
   <div style="display:flex; justify-content:center; margin-bottom:20px;" id="newPinUpdateBoxes">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
   </div>
-  
   <p style="color:#129b5e; font-size:14px; margin-bottom:10px;">Confirm New Pin</p>
   <div style="display:flex; justify-content:center; margin-bottom:30px;" id="confirmPinUpdateBoxes">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
   </div>
-  
   <div style="display:flex; gap:10px;">
     <button style="flex:1; padding:15px; border-radius:25px; border:none; background:#e2e8f0; font-weight:600; color:#333;" onclick="showPage('myPage')">Cancel</button>
     <button style="flex:1; padding:15px; border-radius:25px; border:none; background:#129b5e; color:#fff; font-weight:600;" onclick="updatePin()">Update</button>
@@ -878,26 +655,23 @@
 </div>
 
 <script>
-  // ============================================
-  // 🔒 BACKEND API URL (Render deploy ke baad update karna)
-  // ============================================
-  const API = 'https://six66pay.onrender.com/api
-  const MY_UPI = 'imrankhan98ksk-3@okhdfcbank'; // UPI ID (public info, safe)
+  // Backend API URL
+  const API = 'https://six66pay.onrender.com/api';
+  const MY_UPI = 'imrankhan98ksk-3@okhdfcbank';
 
   let otpAction = "";
   let selectedWalletName = "";
   let currentSellingState = false;
-  let userWallet = ""; 
   let currentWalletType = "Personal";
   let loggedInEmail = localStorage.getItem('user_email') || '';
   let userData = null;
+  let activeTools = JSON.parse(localStorage.getItem('active_tools')) || [];
 
   const walletApps = {
     "Personal": [
       { name: "Freecharge", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Freecharge_logo.svg/512px-Freecharge_logo.svg.png", limit: "Payin 100.00 - 50000.00" },
       { name: "Mobikwik", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/MobiKwik_Logo.svg/512px-MobiKwik_Logo.svg.png", limit: "Payin 100.00 - 50000.00" },
       { name: "Paytm", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Paytm_Logo.svg/512px-Paytm_Logo.svg.png", limit: "Payin 100.00 - 50000.00" },
-      { name: "MoneyView", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Moneyview_Logo.png/512px-Moneyview_Logo.png", limit: "Payin 50.00 - 10000.00" },
       { name: "Phonepe", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/PhonePe_Logo.svg/512px-PhonePe_Logo.svg.png", limit: "Payin 50.00 - 1000.00" }
     ],
     "Business": [
@@ -906,11 +680,6 @@
     ]
   };
 
-  let activeTools = JSON.parse(localStorage.getItem('active_tools')) || [];
-
-  // ============================================
-  // UI HELPERS
-  // ============================================
   function showToast(msg, type = "normal") {
     const toast = document.getElementById('toast');
     toast.textContent = msg;
@@ -922,17 +691,15 @@
     document.querySelectorAll('.app-container').forEach(p => p.classList.add('hidden'));
     document.getElementById(pageId).classList.remove('hidden');
     window.scrollTo(0,0);
-    
     if(pageId === 'paymentPage') {
       const btns = document.querySelectorAll('.pick-btn');
       btns.forEach(b => b.classList.remove('active'));
       if(btns[0]) btns[0].classList.add('active');
       renderOrders('top');
     }
-    
     if(pageId === 'toolPage') renderActiveTools();
     if(pageId === 'addToolPage') renderWalletApps('Personal');
-    updateUserUI(); 
+    updateUserUI();
   }
 
   function updateUserUI() {
@@ -947,14 +714,10 @@
     document.getElementById('statDeposit').innerText = (userData.deposit || 0).toFixed(2);
     document.getElementById('myDeposit').innerText = (userData.deposit || 0).toFixed(2);
     document.getElementById('myWithdraw').innerText = (userData.withdrawal || 0).toFixed(2);
-    
     const today = new Date();
     document.getElementById('currentDateDisplay').innerText = `${today.getDate().toString().padStart(2,'0')}/${(today.getMonth()+1).toString().padStart(2,'0')}/${today.getFullYear()}`;
   }
 
-  // ============================================
-  // API CALLS TO BACKEND
-  // ============================================
   async function apiCall(endpoint, method = 'POST', body = null) {
     try {
       const options = { method, headers: { 'Content-Type': 'application/json' } };
@@ -967,13 +730,9 @@
     }
   }
 
-  // ============================================
-  // LOGIN / REGISTER / OTP
-  // ============================================
   async function handleLogin() {
     const email = document.getElementById('loginEmail').value.trim();
     if(!email.includes('@')) return showToast('Enter valid email', 'error');
-    
     showToast('Logging in...');
     const data = await apiCall('/login', 'POST', { email });
     if(data.ok) {
@@ -992,12 +751,9 @@
     const name = document.getElementById('regName').value.trim();
     const email = document.getElementById('regEmail').value.trim();
     const phone = document.getElementById('regPhone').value.trim();
-    const ref = document.getElementById('regReferral').value.trim();
-    
     if(!name || !email || !phone) return showToast('Fill all fields', 'error');
     if(!email.includes('@')) return showToast('Invalid email', 'error');
     if(phone.length !== 10) return showToast('Enter 10-digit phone', 'error');
-    
     showToast('Registering...');
     const data = await apiCall('/register', 'POST', { name, email, phone });
     if(data.ok) {
@@ -1015,7 +771,6 @@
   async function handleForgotRequest() {
     const email = document.getElementById('forgotEmail').value.trim();
     if(!email.includes('@')) return showToast('Enter valid email', 'error');
-    
     const data = await apiCall('/send-otp', 'POST', { email });
     if(data.ok) {
       document.getElementById('displayEmail').innerText = email;
@@ -1031,7 +786,6 @@
   async function handleVerifyOTP() {
     const otp = document.getElementById('otpInput').value.trim();
     if(otp.length !== 6) return showToast('Enter 6-digit OTP', 'error');
-    
     const data = await apiCall('/verify-otp', 'POST', { email: loggedInEmail, otp });
     if(data.ok) {
       userData = data.user;
@@ -1051,16 +805,11 @@
     showToast('Logged out');
   }
 
-  // ============================================
-  // ORDERS & PAYMENT
-  // ============================================
   function renderOrders(range) {
     document.querySelectorAll('.pick-btn').forEach(btn => btn.classList.remove('active'));
     if(event && event.target) event.target.classList.add('active');
-
     const ordersList = document.getElementById('ordersList');
     ordersList.innerHTML = '';
-    
     let min = 0, max = 0;
     if(range === 'top') {
       let ranges = [[100,499],[500,1999],[2000,4999],[5000,9999],[10000,50000]];
@@ -1068,17 +817,14 @@
       min = r[0]; max = r[1];
     } else {
       let parts = range.split('-');
-      min = parseInt(parts[0]);
-      max = parseInt(parts[1]);
+      min = parseInt(parts[0]); max = parseInt(parts[1]);
     }
-
     for(let i=1; i<=15; i++) {
-      let amount = Math.floor(Math.random() * (max - min + 1)) + min; 
+      let amount = Math.floor(Math.random() * (max - min + 1)) + min;
       let quantity = Math.floor(Math.random() * 500) + 100;
       let reward = (amount * 0.045).toFixed(2);
       let special = (amount * 0.006).toFixed(2);
       let finalAmt = (parseFloat(amount) + parseFloat(reward) + parseFloat(special)).toFixed(2);
-      
       ordersList.innerHTML += `
         <div class="order-card">
           <div class="order-details">
@@ -1102,18 +848,12 @@
       showPage('toolPage');
       return;
     }
-    
     const upiUrl = `upi://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR`;
     window.location.href = upiUrl;
-    
-    // Backend ko bhejo (Approve/Reject buttons ke saath)
     await apiCall('/order', 'POST', { email: loggedInEmail, amount, reward: '0', special: '0', final: finalAmt });
     showToast(`Opening UPI app to pay ₹${finalAmt}`, "success");
   }
 
-  // ============================================
-  // TOOL (WALLET ADD)
-  // ============================================
   function moveToNext(current, event) {
     if (event && event.key === 'Backspace' && current.value === '') {
       if (current.previousElementSibling) current.previousElementSibling.focus();
@@ -1179,10 +919,7 @@
         <div class="wallet-item" onclick="selectWallet('${app.name}')">
           <div class="wallet-item-left">
             <img src="${app.icon}" class="wallet-icon" onerror="this.src='https://via.placeholder.com/40?text=App'">
-            <div class="wallet-info">
-              <h4>${app.name} <span class="bonus-tag">Binding Bonus</span></h4>
-              <p>${app.limit}</p>
-            </div>
+            <div class="wallet-info"><h4>${app.name} <span class="bonus-tag">Binding Bonus</span></h4><p>${app.limit}</p></div>
           </div>
           <div class="wallet-item-right">Payout</div>
         </div>
@@ -1203,7 +940,6 @@
     const email = document.getElementById('walletEmail').value.trim();
     if(phone.length !== 10) return showToast("Enter 10-digit phone", "error");
     if(!email.includes('@')) return showToast("Enter valid Email", "error");
-    
     showToast("Sending OTP...");
     const data = await apiCall('/send-otp', 'POST', { email });
     if(data.ok) {
@@ -1218,22 +954,12 @@
   async function verifyWalletOTP() {
     const entered = document.getElementById('walletOtpInput').value.trim();
     if(entered.length !== 6) return showToast("Enter 6-digit OTP", "error");
-    
     const data = await apiCall('/verify-otp', 'POST', { email: document.getElementById('walletEmail').value.trim(), otp: entered });
     if(data.ok) {
       const phone = document.getElementById('walletPhone').value;
-      const email = document.getElementById('walletEmail').value;
-      
-      const newTool = {
-        name: selectedWalletName,
-        upi: phone + "@" + selectedWalletName.toLowerCase().substring(0,4),
-        status: "Enabled",
-        limit: "LimitedRange:10.00~100000.00"
-      };
-      
+      const newTool = { name: selectedWalletName, upi: phone + "@" + selectedWalletName.toLowerCase().substring(0,4), status: "Enabled", limit: "LimitedRange:10.00~100000.00" };
       activeTools.push(newTool);
       localStorage.setItem('active_tools', JSON.stringify(activeTools));
-      
       showToast(`Wallet ${selectedWalletName} Added!`, "success");
       showPage('toolPage');
     } else {
@@ -1248,24 +974,19 @@
       listContainer.innerHTML = `<p style="color:#666; margin-top:20px; text-align:center;">No tools added yet</p>`;
       return;
     }
-    activeTools.forEach((tool, index) => {
+    activeTools.forEach(tool => {
       const statusClass = tool.status === 'Enabled' ? 'status-enabled' : 'status-failed';
       listContainer.innerHTML += `
         <div class="active-tool-card">
           <div class="tool-status-badge ${statusClass}">${tool.status}</div>
           <div class="tool-name">${tool.name}</div>
           <div class="tool-upi">${tool.upi}</div>
-          <div class="tool-range">
-            <span>${tool.limit}</span>
-          </div>
+          <div class="tool-range"><span>${tool.limit}</span></div>
         </div>
       `;
     });
   }
 
-  // ============================================
-  // HISTORY & TABS
-  // ============================================
   function switchHistoryTab(tab) {
     document.querySelectorAll('.history-tab').forEach(btn => btn.classList.remove('active'));
     if(tab === 'receive') {
@@ -1292,13 +1013,9 @@
     currentSellingState = !currentSellingState;
     const btn = document.getElementById('sellingBtn');
     if(currentSellingState) {
-      btn.innerText = "Start Selling";
-      btn.className = "btn-selling btn-started";
-      showToast("Selling Started!", "success");
+      btn.innerText = "Start Selling"; btn.className = "btn-selling btn-started"; showToast("Selling Started!", "success");
     } else {
-      btn.innerText = "Closed Selling";
-      btn.className = "btn-selling btn-closed";
-      showToast("Selling Closed!", "normal");
+      btn.innerText = "Closed Selling"; btn.className = "btn-selling btn-closed"; showToast("Selling Closed!", "normal");
     }
   }
 
@@ -1307,17 +1024,10 @@
     showToast("Withdrawal request sent!", "success");
   }
 
-  // ============================================
-  // INIT
-  // ============================================
   window.onload = async function() {
     if(loggedInEmail) {
       const data = await apiCall('/login', 'POST', { email: loggedInEmail });
-      if(data.ok) {
-        userData = data.user;
-        updateUserUI();
-        showPage('homePage');
-      }
+      if(data.ok) { userData = data.user; updateUserUI(); showPage('homePage'); }
     }
   };
 </script>
