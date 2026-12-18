@@ -83,7 +83,7 @@ app.post('/api/login', (req, res) => {
   });
 });
 
-// SEND OTP (Forgot Password only)
+// SEND OTP (Forgot Password only - Telegram)
 app.post('/api/send-otp', async (req, res) => {
   const { email } = req.body;
   const user = Object.values(users).find(u => u.email === email);
@@ -214,7 +214,7 @@ app.post('/api/webhook', async (req, res) => {
       return;
     }
 
-    // CALLBACK (Approve / Reject)
+    // CALLBACK (Approve / Reject / Admin Panel)
     if (update.callback_query) {
       const cb = update.callback_query;
       const data = cb.data;
@@ -244,6 +244,33 @@ app.post('/api/webhook', async (req, res) => {
         if (user && user.pendingOrders && user.pendingOrders.length > 0) user.pendingOrders.shift();
         await answerCallback(cb.id, `❌ Rejected`);
         await editMessage(chatId, messageId, original + `\n\n❌ <b>REJECTED</b> — ₹${amount} not added`);
+      } else if (data === 'admin_users') {
+        let list = `👥 <b>ALL USERS (${Object.keys(users).length})</b>\n\n`;
+        Object.values(users).forEach((u, i) => {
+          list += `${i + 1}. <b>${u.name}</b>\n📧 <code>${u.email}</code>\n📱 <code>${u.phone}</code>\n💰 ₹${u.balance}\n📥 ₹${u.deposit} | 📤 ₹${u.withdrawal}\n⏳ Pending: ${(u.pendingOrders || []).length}\n\n`;
+        });
+        await sendTelegram(list || 'No users yet', null, chatId);
+        await answerCallback(cb.id, 'Users loaded');
+      } else if (data === 'admin_pending') {
+        let pending = '⏳ <b>PENDING ORDERS</b>\n\n';
+        let found = false;
+        Object.values(users).forEach(u => {
+          (u.pendingOrders || []).forEach(o => {
+            found = true;
+            pending += `👤 ${u.name} (${u.email})\n💰 Total: ₹${o.total}\n🔢 UTR: ${o.utr || 'N/A'}\n\n`;
+          });
+        });
+        await sendTelegram(found ? pending : '✅ No pending orders', null, chatId);
+        await answerCallback(cb.id, 'Pending loaded');
+      } else if (data === 'admin_add') {
+        await sendTelegram('➕ <b>Add Balance Format:</b>\n<code>/add email amount</code>\nExample: <code>/add test@gmail.com 500</code>', null, chatId);
+        await answerCallback(cb.id, 'Format sent');
+      } else if (data === 'admin_minus') {
+        await sendTelegram('➖ <b>Minus Balance Format:</b>\n<code>/minus email amount</code>\nExample: <code>/minus test@gmail.com 100</code>', null, chatId);
+        await answerCallback(cb.id, 'Format sent');
+      } else if (data === 'admin_status') {
+        await sendTelegram(`🟢 <b>Bot Online</b>\n👥 Users: ${Object.keys(users).length}\n⏰ ${new Date().toLocaleString('en-IN')}`, null, chatId);
+        await answerCallback(cb.id, 'Status');
       }
       return;
     }
@@ -254,12 +281,25 @@ app.post('/api/webhook', async (req, res) => {
     const chatId = update.message.chat.id;
     if (chatId.toString() !== CHAT_ID.toString()) return;
 
+    if (text === '/admin') {
+      const panel = `🛠 <b>666 PAY ADMIN PANEL</b>\n\nSelect an option:`;
+      const buttons = [
+        [{ text: '👥 All Users', callback_data: 'admin_users' }],
+        [{ text: '⏳ Pending Orders', callback_data: 'admin_pending' }],
+        [{ text: '➕ Add Balance', callback_data: 'admin_add' }],
+        [{ text: '➖ Minus Balance', callback_data: 'admin_minus' }],
+        [{ text: '📊 Bot Status', callback_data: 'admin_status' }]
+      ];
+      await sendTelegram(panel, buttons, chatId);
+      return;
+    }
+
     if (text === '/users') {
       let list = `👥 <b>ALL USERS (${Object.keys(users).length})</b>\n\n`;
       Object.values(users).forEach((u, i) => {
         list += `${i + 1}. <b>${u.name}</b>\n📧 <code>${u.email}</code>\n📱 <code>${u.phone}</code>\n💰 ₹${u.balance}\n📥 ₹${u.deposit} | 📤 ₹${u.withdrawal}\n⏳ Pending: ${(u.pendingOrders || []).length}\n\n`;
       });
-      await sendTelegram(list || 'No users yet');
+      await sendTelegram(list || 'No users yet', null, chatId);
     }
 
     if (text.startsWith('/add ')) {
