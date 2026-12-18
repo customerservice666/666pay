@@ -104,7 +104,6 @@
     .phone-input-group { display: flex; align-items: center; border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px; margin-top:10px; background:#fff;}
     .phone-input-group span { padding-right: 10px; border-right: 1px solid #e0e0e0; margin-right: 10px; font-weight: 600; }
     .phone-input-group input { border: none; outline: none; width: 100%; font-size: 16px; }
-    /* PIN FIX: type=tel numeric */
     .pin-box { width: 40px; height: 45px; border: 1px solid #ccc; border-radius: 8px; text-align: center; font-size: 20px; margin: 0 2px; outline: none; background: #fff; color: #333; -webkit-text-security: disc;}
     .pin-box:focus { border-color: #129b5e; }
     .wallet-tabs { display: flex; background: #fff; border-radius: 25px; margin: 0 20px 20px; border: 1px solid #e0e0e0; overflow: hidden; }
@@ -143,6 +142,7 @@
     .task-star i { color: #129b5e; font-size: 18px;}
     .task-btn-green { background: #129b5e; color: #fff; padding: 8px 20px; border-radius: 20px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
     .task-btn-light { background: #a7f3d0; color: #065f46; padding: 8px 20px; border-radius: 20px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .task-btn-gray { background: #e5e7eb; color: #666; padding: 8px 20px; border-radius: 20px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
     #statisticsPage { background: #f4f6f9; padding-bottom: 80px; }
     .stat-grid-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
     .stat-item { background: #f9fafb; border-radius: 10px; padding: 15px; }
@@ -172,7 +172,6 @@
     .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; }
     .share-item { background: #f9fafb; border-radius: 10px; padding: 15px 5px; text-align: center; font-size: 11px; font-weight: 600; cursor: pointer; }
     .share-item i { font-size: 24px; margin-bottom: 8px; display: block; }
-    /* Integral history colours */
     .score-item { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #f0f0f0; font-size:14px; font-weight:600; }
     .score-plus { color: #129b5e; }
     .score-minus { color: #e74c3c; }
@@ -212,7 +211,6 @@
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('loginPage')"></i> Forgot Password</div>
   <div class="input-group" style="border-color:#129b5e; padding: 20px;"><i class="fa-regular fa-envelope"></i><input type="email" id="forgotEmail" placeholder="Registered Email"></div>
   <button class="btn-green" onclick="sendForgotOtp()">Send OTP via Telegram</button>
-  <p style="font-size:12px; color:#888; text-align:center; margin-top:15px;">Aapko Telegram pe OTP milega. Agar bot start nahi kiya hai, toh pehle bot open karke Start dabayein.</p>
 </div>
 
 <!-- OTP VERIFY -->
@@ -221,7 +219,6 @@
   <p style="text-align:center; margin-bottom:20px; color:#888;">OTP sent to your Telegram<br><span id="displayEmail" style="font-weight:bold; color:#333;"></span></p>
   <div class="input-group" style="border-color:#129b5e; padding: 20px;"><i class="fa-solid fa-key"></i><input type="tel" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
   <button class="btn-green" onclick="verifyOTP()">Verify OTP</button>
-  <p style="text-align:center; margin-top:15px;"><a href="#" onclick="showPage('loginPage')" style="color:#129b5e; font-size:13px;">← Back</a></p>
 </div>
 
 <!-- RESET PASSWORD -->
@@ -341,12 +338,8 @@
     <div class="history-tab active" onclick="switchHistoryTab('receive')">Receive</div>
     <div class="history-tab" onclick="switchHistoryTab('purchase')">Purchase</div>
   </div>
-  <div id="historyContent-receive">
-    <p class="history-empty">No more data</p>
-  </div>
-  <div id="historyContent-purchase" class="hidden">
-    <p class="history-empty">No more data</p>
-  </div>
+  <div id="historyContent-receive"><p class="history-empty">No more data</p></div>
+  <div id="historyContent-purchase" class="hidden"><p class="history-empty">No more data</p></div>
 </div>
 
 <!-- DEPOSIT HISTORY -->
@@ -387,7 +380,7 @@
   <div class="wallet-list" id="walletAppList"></div>
 </div>
 
-<!-- CREATE PIN (FIXED NUMERIC ONLY) -->
+<!-- CREATE PIN -->
 <div class="app-container hidden" id="createPinPage">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('toolPage')"></i> Create Pin</div>
   <div style="text-align:center; margin: 20px 0;"><i class="fa-solid fa-shield-halved" style="font-size:60px; color:#129b5e;"></i><h3 style="color:#129b5e; margin-top:10px;">Set Your Security Pin</h3></div>
@@ -506,7 +499,6 @@
 <!-- TASK -->
 <div class="app-container hidden" id="taskPage">
   <div class="back-header" style="justify-content:center;"><i class="fa-solid fa-arrow-left" style="position:absolute; left:20px;" onclick="showPage('homePage')"></i> Task Rewards</div>
-  <p style="text-align:center; color:#666; font-size:14px; margin-bottom:20px;">Earn tokens by completing tasks</p>
   <div class="task-tabs">
     <div class="task-tab active" onclick="switchTaskTab('newbie', this)">Newbie Tasks</div>
     <div class="task-tab" onclick="switchTaskTab('team', this)">Team Growth</div>
@@ -515,78 +507,35 @@
   <div id="taskContent-newbie">
     <div class="task-card-white">
       <span class="task-tag-green">•NEWBIE</span>
-      <div class="task-progress"><div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div><span>0 / 3000</span></div>
       <div class="task-title">New Member Tasks</div>
-      <div class="task-desc">Register and start trading. Once your total trading amount reaches 3000.</div>
-      <div class="task-footer"><div class="task-star"><i class="fa-solid fa-star"></i> 150</div><button class="task-btn-light">Not Started</button></div>
+      <div class="task-desc">Register and start trading.</div>
     </div>
   </div>
   <div id="taskContent-team" class="hidden">
-    <div class="task-card-white">
-      <span class="task-tag-green" style="color:#8b5cf6;">•INVITE</span>
-      <div style="text-align:right; font-size:12px; color:#666; margin-bottom:10px;">0 invited</div>
-      <div class="task-desc">Invite your friends to trade! When each referred user reaches 20000 in total trading amount and get reward 200 automatically</div>
-      <div class="task-footer"><div class="task-star"><i class="fa-solid fa-star"></i> 0</div><button class="task-btn-green" onclick="showPage('teamPage')">Invite</button></div>
-    </div>
+    <div class="task-card-white"><span class="task-tag-green" style="color:#8b5cf6;">•INVITE</span><div class="task-desc">Invite your friends!</div></div>
   </div>
   <div id="taskContent-daily" class="hidden">
-    <div class="task-card-white">
-      <span class="task-tag-yellow">•TODAY</span>
-      <div class="task-progress"><div class="task-progress-bar"><div class="task-progress-fill" style="width:0%;"></div></div><span>0 / 100000</span></div>
-      <div class="task-title">Daily Incentive Bonus</div>
-      <div class="task-desc">Participate in daily trading activities.</div>
-      <div class="task-footer"><div class="task-star"><i class="fa-solid fa-star"></i> 0</div><button class="task-btn-green">In Progress</button></div>
-    </div>
+    <div class="task-card-white"><span class="task-tag-yellow">•TODAY</span><div class="task-desc">Daily Incentive Bonus</div></div>
   </div>
 </div>
 
 <!-- TEAM -->
 <div class="app-container hidden" id="teamPage">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('homePage')"></i> Team</div>
-  <div class="team-card">
-    <p style="font-size:14px; opacity:0.9;">My Total Commissions:</p>
-    <h2>+0.00</h2>
-    <div class="team-grid">
-      <div class="team-box"><p>Commissions Yesterday</p><h4>+0.00</h4></div>
-      <div class="team-box"><p>Total Team Members</p><h4>+0</h4></div>
-      <div class="team-box"><p>Commissions Today</p><h4>+0.00</h4></div>
-      <div class="team-box"><p>Total Team Deposit</p><h4>+0.00</h4></div>
-    </div>
-  </div>
+  <div class="team-card"><h2>+0.00</h2></div>
   <div class="invite-card">
     <div class="invite-header">Invitation</div>
     <div class="invite-link"><span>Link</span><span id="teamReferralCode">IGyAuV <i class="fa-regular fa-copy"></i></span></div>
-    <div class="invite-body">
-      <p style="text-align:center; font-weight:600; margin-bottom:15px;">New Team Members:</p>
-      <div class="team-grid">
-        <div class="team-box" style="background:#e6f4ea; color:#129b5e;"><h4>Level.B</h4><div style="display:flex; justify-content:space-between; font-size:12px;"><span>Today:</span> <span>0</span></div></div>
-        <div class="team-box" style="background:#e6f4ea; color:#129b5e;"><h4>Level.C</h4><div style="display:flex; justify-content:space-between; font-size:12px;"><span>Today:</span> <span>0</span></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="stat-card">
-    <h3 style="font-size:18px; font-weight:600; margin-bottom:15px;">Share APP to</h3>
-    <div class="share-grid">
-      <div class="share-item"><i class="fa-brands fa-telegram" style="color:#229ED9;"></i> Telegram</div>
-      <div class="share-item"><i class="fa-brands fa-facebook" style="color:#1877F2;"></i> Facebook</div>
-      <div class="share-item"><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> Whatsapp</div>
-      <div class="share-item"><i class="fa-solid fa-link" style="color:#8b5cf6;"></i> Copy link</div>
-    </div>
   </div>
 </div>
 
 <!-- OTHER PAGES -->
 <div class="app-container hidden" id="messagePage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Message</div>
-  <div class="task-tabs"><div class="task-tab active">Unread</div><div class="task-tab">All</div></div>
 </div>
 
 <div class="app-container hidden" id="tutorialPage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Tutorial</div>
-  <div style="background:#fff; border-radius:10px; padding:15px; display:flex; align-items:center; gap:15px;">
-    <div style="width:50px; height:50px; background:#e6f4ea; border-radius:8px; display:flex; justify-content:center; align-items:center; color:#129b5e; font-size:20px;"><i class="fa-solid fa-circle-notch"></i></div>
-    <div><h4>Add UPI Wallet</h4><p style="font-size:12px; color:#888;">2026-08-20 11:38:27</p></div>
-  </div>
 </div>
 
 <div class="app-container hidden" id="servicePage" style="padding:20px; background:#f4f6f9;">
@@ -598,29 +547,26 @@
   </div>
 </div>
 
-<!-- INTEGRAL WITH RED/GREEN HISTORY -->
+<!-- INTEGRAL -->
 <div class="app-container hidden" id="integralPage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Score</div>
   <div class="stat-card" style="background:#fff; padding:20px; border-radius:15px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
       <div><p style="font-size:14px; color:#888;">You have Score</p><h2 style="font-size:32px; font-weight:700; color:#129b5e;">30.00</h2></div>
-      <div style="text-align:right;"><p style="font-size:14px; color:#129b5e; font-weight:600;">Change</p><div style="margin-top:5px; font-size:20px;">💰💵</div></div>
+      <div style="text-align:right;"><p style="font-size:14px; color:#129b5e; font-weight:600;">Change</p></div>
     </div>
     <div style="display:flex; gap:10px; margin-bottom:15px;">
       <button style="flex:1; padding:12px; border-radius:10px; border:none; background:#129b5e; color:#fff; font-weight:600;">Into</button>
       <button style="flex:1; padding:12px; border-radius:10px; border:none; background:#d1fae5; color:#065f46; font-weight:600;" onclick="rollOutMoney()">Roll out</button>
     </div>
     <h4 style="margin-bottom:8px; color:#333;">Score History</h4>
-    <div id="scoreHistoryList">
-      <p style="font-size:13px; color:#888;">No score history yet</p>
-    </div>
+    <div id="scoreHistoryList"><p style="font-size:13px; color:#888;">No score history yet</p></div>
   </div>
 </div>
 
-<!-- PIN UPDATE (FIXED NUMERIC ONLY) -->
+<!-- PIN UPDATE -->
 <div class="app-container hidden" id="pinPage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Pin Code</div>
-  <div style="text-align:center; margin:30px 0;"><i class="fa-solid fa-gear" style="font-size:80px; color:#129b5e;"></i><h3 style="color:#129b5e; margin-top:20px;">Update Your Pin</h3></div>
   <p style="color:#129b5e; font-size:14px; margin-bottom:10px;">Old Pin</p>
   <div style="display:flex; justify-content:center; margin-bottom:20px;" id="oldPinBoxes">
     <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
@@ -666,58 +612,29 @@
   let loggedInEmail = localStorage.getItem('user_email') || '';
   let userData = null;
   let activeTools = JSON.parse(localStorage.getItem('active_tools')) || [];
+
+  // WALLET APPS WITH CORRECT LOGOS
+  const walletApps = {
+    "Personal": [
+      { name: "Mobikwik", icon: "https://i.ibb.co/mKvDkTD/IMG-f0726507-3d23-44bf-aebf-f20f29cb9ade.png", limit: "Payin 100.00 - 50000.00" },
+      { name: "Paytm", icon: "https://i.ibb.co/MyqZyrb5/IMG-7610eb0f-50fd-421f-8617-bddaae2d0521.png", limit: "Payin 100.00 - 50000.00" },
+      { name: "Freecharge", icon: "https://i.ibb.co/Y7YYvKvT/IMG-412cb4a7-b650-4177-af2f-8b05dd947502.png", limit: "Payin 100.00 - 50000.00" },
+      { name: "Phonepe", icon: "https://i.ibb.co/Y4Ppdtxz/IMG-2a663999-262a-4c56-92a4-116c5b5d4862.png", limit: "Payin 50.00 - 1000.00" },
+      { name: "Navi", icon: "https://i.ibb.co/RGKcyH0z/IMG-75f51454-936f-47c9-8b79-c130daca88dd.png", limit: "Payin 50.00 - 50000.00" },
+      { name: "SuperMoney", icon: "https://i.ibb.co/Vc5khZdL/IMG-4b4cbada-3fed-41a4-a3b3-e3aeb818fcc4.jpg", limit: "Payin 50.00 - 50000.00" }
+    ],
+    "Business": [
+      { name: "Paytm Business", icon: "https://i.ibb.co/jvGQL7cg/IMG-60965ac7-33a6-4cd1-979d-caa9f7336b69.png", limit: "Payin 10.00 - 50000.00" },
+      { name: "GooglePay Business", icon: "https://i.ibb.co/GLRmLpW/601b02c08ebdc.png", limit: "Payin 10.00 - 1000.00" }
+    ]
+  };
+
   function showToast(msg, type = "normal") {
     const toast = document.getElementById('toast');
     toast.textContent = msg;
     toast.className = 'toast show ' + (type === "error" ? "error" : (type === "success" ? "success" : ""));
     setTimeout(() => { toast.className = 'toast'; }, 3000);
-  // WALLET APPS WITH CORRECT LOGOS
-const walletApps = {
-  "Personal": [
-    { 
-      name: "Mobikwik", 
-      icon: "https://i.ibb.co/mKvDkTD/IMG-f0726507-3d23-44bf-aebf-f20f29cb9ade.png", 
-      limit: "Payin 100.00 - 50000.00" 
-    },
-    { 
-      name: "Paytm", 
-      icon: "https://i.ibb.co/MyqZyrb5/IMG-7610eb0f-50fd-421f-8617-bddaae2d0521.png", 
-      limit: "Payin 100.00 - 50000.00" 
-    },
-    { 
-      name: "Freecharge", 
-      icon: "https://i.ibb.co/Y7YYvKvT/IMG-412cb4a7-b650-4177-af2f-8b05dd947502.png", 
-      limit: "Payin 100.00 - 50000.00" 
-    },
-    { 
-      name: "Phonepe", 
-      icon: "https://i.ibb.co/Y4Ppdtxz/IMG-2a663999-262a-4c56-92a4-116c5b5d4862.png", 
-      limit: "Payin 50.00 - 1000.00" 
-    },
-    { 
-      name: "Navi", 
-      icon: "https://i.ibb.co/RGKcyH0z/IMG-75f51454-936f-47c9-8b79-c130daca88dd.png", 
-      limit: "Payin 50.00 - 50000.00" 
-    },
-    { 
-      name: "SuperMoney", 
-      icon: "https://i.ibb.co/Vc5khZdL/IMG-4b4cbada-3fed-41a4-a3b3-e3aeb818fcc4.jpg", 
-      limit: "Payin 50.00 - 50000.00" 
-    }
-  ],
-  "Business": [
-    { 
-      name: "Paytm Business", 
-      icon: "https://i.ibb.co/jvGQL7cg/IMG-60965ac7-33a6-4cd1-979d-caa9f7336b69.png", 
-      limit: "Payin 10.00 - 50000.00" 
-    },
-    { 
-      name: "GooglePay Business", 
-      icon: "https://i.ibb.co/GLRmLpW/601b02c08ebdc.png", 
-      limit: "Payin 10.00 - 1000.00" 
-    }
-  ]
-};
+  }
 
   function showPage(pageId) {
     document.querySelectorAll('.app-container').forEach(p => p.classList.add('hidden'));
@@ -746,11 +663,9 @@ const walletApps = {
     document.getElementById('statDeposit').innerText = (userData.deposit || 0).toFixed(2);
     document.getElementById('myDeposit').innerText = (userData.deposit || 0).toFixed(2);
     document.getElementById('myWithdraw').innerText = (userData.withdrawal || 0).toFixed(2);
-    
     const pendingTotal = (userData.pendingOrders || []).reduce((sum, o) => sum + (o.total || 0), 0);
     const pendingEl = document.getElementById('pendingAmount');
     if(pendingEl) pendingEl.innerText = pendingTotal.toFixed(2);
-    
     const today = new Date();
     document.getElementById('currentDateDisplay').innerText = `${today.getDate().toString().padStart(2,'0')}/${(today.getMonth()+1).toString().padStart(2,'0')}/${today.getFullYear()}`;
   }
@@ -767,7 +682,6 @@ const walletApps = {
     }
   }
 
-  // REGISTER
   async function handleRegister() {
     const name = document.getElementById('regName').value.trim();
     const email = document.getElementById('regEmail').value.trim();
@@ -789,7 +703,6 @@ const walletApps = {
     } else showToast(data.error || 'Registration failed', 'error');
   }
 
-  // LOGIN
   async function handleLogin() {
     const emailOrPhone = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPass').value.trim();
@@ -806,7 +719,6 @@ const walletApps = {
     } else showToast(data.error || 'Login failed', 'error');
   }
 
-  // FORGOT PASSWORD
   async function sendForgotOtp() {
     const email = document.getElementById('forgotEmail').value.trim();
     if(!email.includes('@')) return showToast('Enter valid email', 'error');
@@ -824,7 +736,6 @@ const walletApps = {
     } else showToast(data.error || 'Failed to send OTP', 'error');
   }
 
-  // VERIFY OTP
   async function verifyOTP() {
     const otp = document.getElementById('otpInput').value.trim();
     if(otp.length !== 6) return showToast('Enter 6-digit OTP', 'error');
@@ -837,7 +748,6 @@ const walletApps = {
     } else showToast(data.error || 'Wrong OTP', 'error');
   }
 
-  // SAVE NEW PASSWORD
   async function saveNewPassword() {
     const newPassword = document.getElementById('newPassword').value.trim();
     if(newPassword.length < 4) return showToast('Password min 4 chars', 'error');
@@ -848,7 +758,6 @@ const walletApps = {
     } else showToast(data.error || 'Failed to reset password', 'error');
   }
 
-  // LOGOUT
   function handleLogout() {
     localStorage.removeItem('user_email');
     userData = null;
@@ -857,7 +766,6 @@ const walletApps = {
     showToast('Logged out');
   }
 
-  // ORDERS
   function renderOrders(range, btn = null) {
     document.querySelectorAll('.pick-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
@@ -895,7 +803,6 @@ const walletApps = {
     }
   }
 
-  // TRIGGER PAYMENT — FIXED: ONLY ADDED TOOL APP + SCREENSHOT POPUP + BONUS
   async function triggerPayment(finalAmt, amount) {
     if(!loggedInEmail) return showToast('Please login first', 'error');
     if(activeTools.length === 0) {
@@ -903,14 +810,11 @@ const walletApps = {
       showPage('toolPage');
       return;
     }
-
     const userTool = activeTools[activeTools.length - 1];
     const toolName = userTool.name.toLowerCase();
     const appDisplayName = userTool.name;
-
     let intentUrl = '';
     let playStoreUrl = '';
-
     if(toolName.includes('mobikwik')) {
       intentUrl = `intent://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR#Intent;scheme=upi;package=com.mobikwik_new;end`;
       playStoreUrl = 'https://play.google.com/store/apps/details?id=com.mobikwik_new';
@@ -936,14 +840,10 @@ const walletApps = {
       intentUrl = `intent://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR#Intent;scheme=upi;end`;
       playStoreUrl = 'https://play.google.com/store/apps';
     }
-
-    // Save order with bonus
     const reward = (parseFloat(amount) * 0.045).toFixed(2);
     const special = (parseFloat(amount) * 0.006).toFixed(2);
     await apiCall('/order', 'POST', { email: loggedInEmail, amount, reward, special, final: finalAmt });
-
     window.location.href = intentUrl;
-
     setTimeout(() => {
       if(!document.hidden) {
         showAppNotInstalledPopup(appDisplayName, playStoreUrl);
@@ -953,42 +853,30 @@ const walletApps = {
     }, 2500);
   }
 
-  // App Not Installed Popup
   function showAppNotInstalledPopup(appName, playStoreUrl) {
     const oldPopup = document.getElementById('appNotInstalledPopup');
     if(oldPopup) oldPopup.remove();
-
     const popup = document.createElement('div');
     popup.id = 'appNotInstalledPopup';
     popup.style.cssText = `position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);`;
-
     popup.innerHTML = `
       <div style="background:#fff;border-radius:20px;padding:25px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,0.3);">
-        <div style="width:60px;height:60px;background:#fff7ed;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:28px;color:#f59e0b;">
-          <i class="fa-solid fa-download"></i>
-        </div>
+        <div style="width:60px;height:60px;background:#fff7ed;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:28px;color:#f59e0b;"><i class="fa-solid fa-download"></i></div>
         <h3 style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:8px;">${appName} App Not Installed</h3>
-        <p style="font-size:13px;color:#64748b;line-height:1.5;margin-bottom:20px;">
-          <b>${appName}</b> app is not installed on your phone. Please download the app first, then add your UPI ID to continue.
-        </p>
-        <button onclick="window.open('${playStoreUrl}', '_blank')" style="width:100%;padding:14px;background:linear-gradient(90deg,#ff8a00,#ff5e00);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px;">
-          <i class="fa-brands fa-google-play"></i> Download ${appName}
-        </button>
+        <p style="font-size:13px;color:#64748b;line-height:1.5;margin-bottom:20px;"><b>${appName}</b> app is not installed on your phone. Please download the app first.</p>
+        <button onclick="window.open('${playStoreUrl}', '_blank')" style="width:100%;padding:14px;background:linear-gradient(90deg,#ff8a00,#ff5e00);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px;"><i class="fa-brands fa-google-play"></i> Download ${appName}</button>
         <button onclick="document.getElementById('appNotInstalledPopup').remove()" style="width:100%;padding:12px;background:#f1f5f9;color:#64748b;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;">Cancel</button>
       </div>
     `;
     document.body.appendChild(popup);
   }
 
-  // Screenshot + UTR Popup (NEW)
   function showScreenshotPopup(finalAmt) {
     const old = document.getElementById('screenshotPopup');
     if(old) old.remove();
-
     const popup = document.createElement('div');
     popup.id = 'screenshotPopup';
     popup.style.cssText = `position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;`;
-
     popup.innerHTML = `
       <div style="background:#fff;border-radius:20px;padding:20px;max-width:350px;width:100%;text-align:center;">
         <h3 style="color:#129b5e;margin-bottom:10px;">Payment Screenshot Upload</h3>
@@ -1007,13 +895,11 @@ const walletApps = {
     const utr = document.getElementById('ssUtr').value.trim();
     if(!fileInput.files[0]) return showToast("Screenshot select karein", "error");
     if(!utr) return showToast("UTR number daalein", "error");
-
     const fd = new FormData();
     fd.append('email', loggedInEmail);
     fd.append('amount', finalAmt);
     fd.append('utr', utr);
     fd.append('screenshot', fileInput.files[0]);
-
     try {
       const res = await fetch(API + '/upload-screenshot', { method: 'POST', body: fd });
       const data = await res.json();
@@ -1022,12 +908,9 @@ const walletApps = {
         document.getElementById('screenshotPopup').remove();
         updateUserUI();
       } else showToast(data.error || "Upload failed", "error");
-    } catch (e) {
-      showToast("Network error", "error");
-    }
+    } catch (e) { showToast("Network error", "error"); }
   }
 
-  // TOOL PIN (FIXED NUMERIC)
   function moveToNext(current, event) {
     if (event && event.key === 'Backspace' && current.value === '') {
       if (current.previousElementSibling) current.previousElementSibling.focus();
@@ -1041,10 +924,8 @@ const walletApps = {
 
   function checkPinBeforeTool() {
     const savedPin = localStorage.getItem('user_pin');
-    if(!savedPin) {
-      showToast("Please create a PIN first!", "error");
-      showPage('createPinPage');
-    } else showPage('addToolPage');
+    if(!savedPin) { showToast("Please create a PIN first!", "error"); showPage('createPinPage'); }
+    else showPage('addToolPage');
   }
 
   function saveNewPinAndProceed() {
@@ -1107,14 +988,12 @@ const walletApps = {
     showPage('walletFormPage');
   }
 
-  // SAVE WALLET
   async function saveWallet() {
     const phone = document.getElementById('walletPhone').value.trim();
     const upi = document.getElementById('walletUpi').value.trim();
     if(phone.length !== 10) return showToast("Enter 10-digit phone", "error");
-    if(!upi.includes('@')) return showToast("Enter valid UPI ID (e.g. name@upi)", "error");
+    if(!upi.includes('@')) return showToast("Enter valid UPI ID", "error");
     if(!loggedInEmail) return showToast("Please login first", "error");
-
     showToast("Saving wallet...");
     const data = await apiCall('/save-tool', 'POST', { email: loggedInEmail, toolName: selectedWalletName, phone, upi });
     if(data.ok) {
@@ -1145,7 +1024,6 @@ const walletApps = {
     });
   }
 
-  // HISTORY TABS (Receive = withdrawal/minus; Purchase = order + bonus)
   function switchHistoryTab(tab) {
     document.querySelectorAll('.history-tab').forEach(btn => btn.classList.remove('active'));
     if(tab === 'receive') {
@@ -1167,31 +1045,16 @@ const walletApps = {
       box.innerHTML = `<p class="history-empty">No withdrawal/minus history</p>`;
       return;
     }
-    box.innerHTML = `
-      <div class="stat-card" style="margin-top:0;">
-        <div class="score-item"><span>Total Withdrawal / Minus</span><span class="score-minus">-₹${userData.withdrawal.toFixed(2)}</span></div>
-      </div>
-    `;
+    box.innerHTML = `<div class="stat-card" style="margin-top:0;"><div class="score-item"><span>Total Withdrawal / Minus</span><span class="score-minus">-₹${userData.withdrawal.toFixed(2)}</span></div></div>`;
   }
 
   function renderPurchaseHistory() {
     const box = document.getElementById('historyContent-purchase');
     const orders = userData?.orders || [];
-    if(orders.length === 0) {
-      box.innerHTML = `<p class="history-empty">No purchase/order history</p>`;
-      return;
-    }
+    if(orders.length === 0) { box.innerHTML = `<p class="history-empty">No purchase/order history</p>`; return; }
     let html = `<div class="stat-card" style="margin-top:0;">`;
     orders.forEach(o => {
-      html += `
-        <div class="score-item">
-          <div>
-            <div>Order ₹${o.amount}</div>
-            <div style="font-size:11px; color:#888;">Bonus: ₹${(o.bonus || 0).toFixed(2)}</div>
-          </div>
-          <span class="score-plus">+₹${(o.total || o.amount).toFixed(2)}</span>
-        </div>
-      `;
+      html += `<div class="score-item"><div><div>Order ₹${o.amount}</div><div style="font-size:11px; color:#888;">Bonus: ₹${(o.bonus || 0).toFixed(2)}</div></div><span class="score-plus">+₹${(o.total || o.amount).toFixed(2)}</span></div>`;
     });
     html += `</div>`;
     box.innerHTML = html;
@@ -1209,11 +1072,8 @@ const walletApps = {
   function toggleSelling() {
     currentSellingState = !currentSellingState;
     const btn = document.getElementById('sellingBtn');
-    if(currentSellingState) {
-      btn.innerText = "Start Selling"; btn.className = "btn-selling btn-started"; showToast("Selling Started!", "success");
-    } else {
-      btn.innerText = "Closed Selling"; btn.className = "btn-selling btn-closed"; showToast("Selling Closed!", "normal");
-    }
+    if(currentSellingState) { btn.innerText = "Start Selling"; btn.className = "btn-selling btn-started"; showToast("Selling Started!", "success"); }
+    else { btn.innerText = "Closed Selling"; btn.className = "btn-selling btn-closed"; showToast("Selling Closed!", "normal"); }
   }
 
   function rollOutMoney() {
@@ -1221,21 +1081,12 @@ const walletApps = {
     showToast("Withdrawal request sent!", "success");
   }
 
-  // SCORE HISTORY WITH RED/GREEN
   function renderScoreHistory() {
     const scoreList = document.getElementById('scoreHistoryList');
     if(!scoreList) return;
     const history = JSON.parse(localStorage.getItem('score_history')) || [];
-    if(history.length === 0) {
-      scoreList.innerHTML = `<p style="font-size:13px; color:#888;">No score history yet</p>`;
-      return;
-    }
-    scoreList.innerHTML = history.map(item => `
-      <div class="score-item">
-        <span>${item.label}</span>
-        <span class="${item.amount >= 0 ? 'score-plus' : 'score-minus'}">${item.amount >= 0 ? '+' : ''}₹${Math.abs(item.amount).toFixed(2)}</span>
-      </div>
-    `).join('');
+    if(history.length === 0) { scoreList.innerHTML = `<p style="font-size:13px; color:#888;">No score history yet</p>`; return; }
+    scoreList.innerHTML = history.map(item => `<div class="score-item"><span>${item.label}</span><span class="${item.amount >= 0 ? 'score-plus' : 'score-minus'}">${item.amount >= 0 ? '+' : ''}₹${Math.abs(item.amount).toFixed(2)}</span></div>`).join('');
   }
 
   window.onload = async function() {
