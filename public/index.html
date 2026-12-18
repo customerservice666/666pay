@@ -104,6 +104,7 @@
     .phone-input-group { display: flex; align-items: center; border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px; margin-top:10px; background:#fff;}
     .phone-input-group span { padding-right: 10px; border-right: 1px solid #e0e0e0; margin-right: 10px; font-weight: 600; }
     .phone-input-group input { border: none; outline: none; width: 100%; font-size: 16px; }
+    /* PIN FIX: type=tel numeric */
     .pin-box { width: 40px; height: 45px; border: 1px solid #ccc; border-radius: 8px; text-align: center; font-size: 20px; margin: 0 2px; outline: none; background: #fff; color: #333; -webkit-text-security: disc;}
     .pin-box:focus { border-color: #129b5e; }
     .wallet-tabs { display: flex; background: #fff; border-radius: 25px; margin: 0 20px 20px; border: 1px solid #e0e0e0; overflow: hidden; }
@@ -171,6 +172,10 @@
     .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; }
     .share-item { background: #f9fafb; border-radius: 10px; padding: 15px 5px; text-align: center; font-size: 11px; font-weight: 600; cursor: pointer; }
     .share-item i { font-size: 24px; margin-bottom: 8px; display: block; }
+    /* Integral history colours */
+    .score-item { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #f0f0f0; font-size:14px; font-weight:600; }
+    .score-plus { color: #129b5e; }
+    .score-minus { color: #e74c3c; }
   </style>
 </head>
 <body>
@@ -210,7 +215,7 @@
   <p style="font-size:12px; color:#888; text-align:center; margin-top:15px;">Aapko Telegram pe OTP milega. Agar bot start nahi kiya hai, toh pehle bot open karke Start dabayein.</p>
 </div>
 
-<!-- OTP VERIFY (Forgot only) -->
+<!-- OTP VERIFY -->
 <div class="app-container hidden" id="otpPage" style="padding: 20px; background:#fff;">
   <h2 style="text-align: center; color: #129b5e; margin-bottom: 20px;">Enter OTP</h2>
   <p style="text-align:center; margin-bottom:20px; color:#888;">OTP sent to your Telegram<br><span id="displayEmail" style="font-weight:bold; color:#333;"></span></p>
@@ -312,12 +317,12 @@
   </div>
   <div class="warning-text"><i class="fa-solid fa-triangle-exclamation"></i> Please use Freecharge or Phonepe or Mobikwik or Paytm or MoneyView wallet for payment!</div>
   <div class="top-picks" id="topPicksContainer">
-    <button class="pick-btn active" onclick="renderOrders('top')">Top Picks <i class="fa-solid fa-sort"></i></button>
-    <button class="pick-btn" onclick="renderOrders('100-499')">100-499</button>
-    <button class="pick-btn" onclick="renderOrders('500-1999')">500-1999</button>
-    <button class="pick-btn" onclick="renderOrders('2000-4999')">2000-4999</button>
-    <button class="pick-btn" onclick="renderOrders('5000-9999')">5000-9999</button>
-    <button class="pick-btn" onclick="renderOrders('10000-50000')">10000-50000</button>
+    <button class="pick-btn active" onclick="renderOrders('top', this)">Top Picks <i class="fa-solid fa-sort"></i></button>
+    <button class="pick-btn" onclick="renderOrders('100-499', this)">100-499</button>
+    <button class="pick-btn" onclick="renderOrders('500-1999', this)">500-1999</button>
+    <button class="pick-btn" onclick="renderOrders('2000-4999', this)">2000-4999</button>
+    <button class="pick-btn" onclick="renderOrders('5000-9999', this)">5000-9999</button>
+    <button class="pick-btn" onclick="renderOrders('10000-50000', this)">10000-50000</button>
   </div>
   <div id="ordersList"></div>
   <div class="bottom-nav">
@@ -336,8 +341,12 @@
     <div class="history-tab active" onclick="switchHistoryTab('receive')">Receive</div>
     <div class="history-tab" onclick="switchHistoryTab('purchase')">Purchase</div>
   </div>
-  <div id="historyContent-receive"><p class="history-empty">No more data</p></div>
-  <div id="historyContent-purchase" class="hidden"><p class="history-empty">No more data</p></div>
+  <div id="historyContent-receive">
+    <p class="history-empty">No more data</p>
+  </div>
+  <div id="historyContent-purchase" class="hidden">
+    <p class="history-empty">No more data</p>
+  </div>
 </div>
 
 <!-- DEPOSIT HISTORY -->
@@ -378,17 +387,27 @@
   <div class="wallet-list" id="walletAppList"></div>
 </div>
 
-<!-- CREATE PIN -->
+<!-- CREATE PIN (FIXED NUMERIC ONLY) -->
 <div class="app-container hidden" id="createPinPage">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('toolPage')"></i> Create Pin</div>
   <div style="text-align:center; margin: 20px 0;"><i class="fa-solid fa-shield-halved" style="font-size:60px; color:#129b5e;"></i><h3 style="color:#129b5e; margin-top:10px;">Set Your Security Pin</h3></div>
   <p style="color:#129b5e; font-size:14px; margin-bottom:10px;">New Pin</p>
   <div style="display:flex; justify-content:center; margin-bottom:20px;" id="newPinBoxes">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
   </div>
   <p style="color:#129b5e; font-size:14px; margin-bottom:10px;">Confirm New Pin</p>
   <div style="display:flex; justify-content:center; margin-bottom:30px;" id="confirmPinBoxes">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
   </div>
   <div style="display:flex; gap:10px;">
     <button style="flex:1; padding:15px; border-radius:25px; border:none; background:#e2e8f0; font-weight:600; color:#333;" onclick="showPage('toolPage')">Cancel</button>
@@ -396,7 +415,7 @@
   </div>
 </div>
 
-<!-- WALLET FORM (Phone + UPI) -->
+<!-- WALLET FORM -->
 <div class="app-container hidden" id="walletFormPage">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('addToolPage')"></i> Wallet</div>
   <div style="margin: 0 20px 20px;">
@@ -579,6 +598,7 @@
   </div>
 </div>
 
+<!-- INTEGRAL WITH RED/GREEN HISTORY -->
 <div class="app-container hidden" id="integralPage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Score</div>
   <div class="stat-card" style="background:#fff; padding:20px; border-radius:15px;">
@@ -586,27 +606,47 @@
       <div><p style="font-size:14px; color:#888;">You have Score</p><h2 style="font-size:32px; font-weight:700; color:#129b5e;">30.00</h2></div>
       <div style="text-align:right;"><p style="font-size:14px; color:#129b5e; font-weight:600;">Change</p><div style="margin-top:5px; font-size:20px;">💰💵</div></div>
     </div>
-    <div style="display:flex; gap:10px;">
+    <div style="display:flex; gap:10px; margin-bottom:15px;">
       <button style="flex:1; padding:12px; border-radius:10px; border:none; background:#129b5e; color:#fff; font-weight:600;">Into</button>
       <button style="flex:1; padding:12px; border-radius:10px; border:none; background:#d1fae5; color:#065f46; font-weight:600;" onclick="rollOutMoney()">Roll out</button>
+    </div>
+    <h4 style="margin-bottom:8px; color:#333;">Score History</h4>
+    <div id="scoreHistoryList">
+      <p style="font-size:13px; color:#888;">No score history yet</p>
     </div>
   </div>
 </div>
 
+<!-- PIN UPDATE (FIXED NUMERIC ONLY) -->
 <div class="app-container hidden" id="pinPage" style="padding:20px; background:#f4f6f9;">
   <div class="back-header"><i class="fa-solid fa-arrow-left" onclick="showPage('myPage')"></i> Pin Code</div>
   <div style="text-align:center; margin:30px 0;"><i class="fa-solid fa-gear" style="font-size:80px; color:#129b5e;"></i><h3 style="color:#129b5e; margin-top:20px;">Update Your Pin</h3></div>
   <p style="color:#129b5e; font-size:14px; margin-bottom:10px;">Old Pin</p>
   <div style="display:flex; justify-content:center; margin-bottom:20px;" id="oldPinBoxes">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
   </div>
   <p style="color:#129b5e; font-size:14px; margin-bottom:10px;">New Pin</p>
   <div style="display:flex; justify-content:center; margin-bottom:20px;" id="newPinUpdateBoxes">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
   </div>
   <p style="color:#129b5e; font-size:14px; margin-bottom:10px;">Confirm New Pin</p>
   <div style="display:flex; justify-content:center; margin-bottom:30px;" id="confirmPinUpdateBoxes">
-    <input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)"><input type="password" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
+    <input type="tel" inputmode="numeric" pattern="[0-9]*" class="pin-box" maxlength="1" oninput="moveToNext(this)" onkeydown="moveToNext(this, event)">
   </div>
   <div style="display:flex; gap:10px;">
     <button style="flex:1; padding:15px; border-radius:25px; border:none; background:#e2e8f0; font-weight:600; color:#333;" onclick="showPage('myPage')">Cancel</button>
@@ -627,16 +667,19 @@
   let userData = null;
   let activeTools = JSON.parse(localStorage.getItem('active_tools')) || [];
 
+  // WALLET APPS WITH YOUR GIVEN LOGOS
   const walletApps = {
     "Personal": [
-      { name: "Freecharge", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Freecharge_logo.svg/512px-Freecharge_logo.svg.png", limit: "Payin 100.00 - 50000.00" },
-      { name: "Mobikwik", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/MobiKwik_Logo.svg/512px-MobiKwik_Logo.svg.png", limit: "Payin 100.00 - 50000.00" },
-      { name: "Paytm", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Paytm_Logo.svg/512px-Paytm_Logo.svg.png", limit: "Payin 100.00 - 50000.00" },
-      { name: "Phonepe", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/PhonePe_Logo.svg/512px-PhonePe_Logo.svg.png", limit: "Payin 50.00 - 1000.00" }
+      { name: "Mobikwik", icon: "https://i.ibb.co/FqgXKMyr/IMG-75f51454-936f-47c9-8b79-c130daca88dd.png", limit: "Payin 100.00 - 50000.00" },
+      { name: "Paytm", icon: "https://i.ibb.co/9zp3sYH/IMG-412cb4a7-b650-4177-af2f-8b05dd947502.png", limit: "Payin 100.00 - 50000.00" },
+      { name: "Freecharge", icon: "https://i.ibb.co/mCrV4HrQ/IMG-2a663999-262a-4c56-92a4-116c5b5d4862.png", limit: "Payin 100.00 - 50000.00" },
+      { name: "Phonepe", icon: "https://i.ibb.co/67ZQ9Gvx/IMG-7610eb0f-50fd-421f-8617-bddaae2d0521.png", limit: "Payin 50.00 - 1000.00" },
+      { name: "Navi", icon: "https://i.ibb.co/k6qk8X2F/IMG-f0726507-3d23-44bf-aebf-f20f29cb9ade.png", limit: "Payin 50.00 - 50000.00" },
+      { name: "SuperMoney", icon: "https://i.ibb.co/ycQZgjx8/IMG-60965ac7-33a6-4cd1-979d-caa9f7336b69.png", limit: "Payin 50.00 - 50000.00" }
     ],
     "Business": [
-      { name: "Paytm Business", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Paytm_Logo.svg/512px-Paytm_Logo.svg.png", limit: "Payin 10.00 - 50000.00" },
-      { name: "GooglePay Business", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/512px-Google_Pay_Logo.svg.png", limit: "Payin 10.00 - 1000.00" }
+      { name: "Paytm Business", icon: "https://i.ibb.co/NnKMNhdT/601b02c08ebdc.png", limit: "Payin 10.00 - 50000.00" },
+      { name: "GooglePay Business", icon: "https://i.ibb.co/ksjvZtZR/IMG-4b4cbada-3fed-41a4-a3b3-e3aeb818fcc4.jpg", limit: "Payin 10.00 - 1000.00" }
     ]
   };
 
@@ -675,7 +718,6 @@
     document.getElementById('myDeposit').innerText = (userData.deposit || 0).toFixed(2);
     document.getElementById('myWithdraw').innerText = (userData.withdrawal || 0).toFixed(2);
     
-    // Pending amount
     const pendingTotal = (userData.pendingOrders || []).reduce((sum, o) => sum + (o.total || 0), 0);
     const pendingEl = document.getElementById('pendingAmount');
     if(pendingEl) pendingEl.innerText = pendingTotal.toFixed(2);
@@ -735,7 +777,7 @@
     } else showToast(data.error || 'Login failed', 'error');
   }
 
-  // FORGOT PASSWORD — Telegram OTP
+  // FORGOT PASSWORD
   async function sendForgotOtp() {
     const email = document.getElementById('forgotEmail').value.trim();
     if(!email.includes('@')) return showToast('Enter valid email', 'error');
@@ -787,9 +829,10 @@
   }
 
   // ORDERS
-  function renderOrders(range) {
-    document.querySelectorAll('.pick-btn').forEach(btn => btn.classList.remove('active'));
-    if(event && event.target) event.target.classList.add('active');
+  function renderOrders(range, btn = null) {
+    document.querySelectorAll('.pick-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    else document.querySelectorAll('.pick-btn')[0].classList.add('active');
     const ordersList = document.getElementById('ordersList');
     ordersList.innerHTML = '';
     let min = 0, max = 0;
@@ -823,7 +866,7 @@
     }
   }
 
-  // TRIGGER PAYMENT — App-specific
+  // TRIGGER PAYMENT — FIXED: ONLY ADDED TOOL APP + SCREENSHOT POPUP + BONUS
   async function triggerPayment(finalAmt, amount) {
     if(!loggedInEmail) return showToast('Please login first', 'error');
     if(activeTools.length === 0) {
@@ -834,47 +877,51 @@
 
     const userTool = activeTools[activeTools.length - 1];
     const toolName = userTool.name.toLowerCase();
+    const appDisplayName = userTool.name;
 
-    let appUrl = '';
+    let intentUrl = '';
     let playStoreUrl = '';
-    let appDisplayName = userTool.name;
 
-    if(toolName.includes('paytm')) {
-      appUrl = `paytmmp://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR`;
+    if(toolName.includes('mobikwik')) {
+      intentUrl = `intent://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR#Intent;scheme=upi;package=com.mobikwik_new;end`;
+      playStoreUrl = 'https://play.google.com/store/apps/details?id=com.mobikwik_new';
+    } else if(toolName.includes('paytm')) {
+      intentUrl = `intent://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR#Intent;scheme=paytmmp;package=net.one97.paytm;end`;
       playStoreUrl = 'https://play.google.com/store/apps/details?id=net.one97.paytm';
     } else if(toolName.includes('phonepe')) {
-      appUrl = `phonepe://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR`;
+      intentUrl = `intent://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR#Intent;scheme=phonepe;package=com.phonepe.app;end`;
       playStoreUrl = 'https://play.google.com/store/apps/details?id=com.phonepe.app';
-    } else if(toolName.includes('mobikwik')) {
-      appUrl = `upi://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR&mode=05`;
-      playStoreUrl = 'https://play.google.com/store/apps/details?id=com.mobikwik_new';
     } else if(toolName.includes('freecharge')) {
-      appUrl = `upi://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR&mode=06`;
+      intentUrl = `intent://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR#Intent;scheme=upi;package=com.freecharge.android;end`;
       playStoreUrl = 'https://play.google.com/store/apps/details?id=com.freecharge.android';
     } else if(toolName.includes('google')) {
-      appUrl = `upi://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR&mode=02&purpose=00`;
+      intentUrl = `intent://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`;
       playStoreUrl = 'https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.paisa.user';
+    } else if(toolName.includes('super')) {
+      intentUrl = `intent://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR#Intent;scheme=upi;package=com.supermoney.app;end`;
+      playStoreUrl = 'https://play.google.com/store/apps/details?id=com.supermoney.app';
+    } else if(toolName.includes('navi')) {
+      intentUrl = `intent://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR#Intent;scheme=upi;package=com.naviapp;end`;
+      playStoreUrl = 'https://play.google.com/store/apps/details?id=com.naviapp';
     } else {
-      appUrl = `upi://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR`;
+      intentUrl = `intent://pay?pa=${MY_UPI}&pn=OKPAY&am=${finalAmt}&cu=INR#Intent;scheme=upi;end`;
       playStoreUrl = 'https://play.google.com/store/apps';
     }
 
-    // Try opening app
-    let appOpened = false;
-    const iframe = document.createElement('iframe');
-    iframe.style.display = 'none';
-    iframe.src = appUrl;
-    document.body.appendChild(iframe);
+    // Save order with bonus
+    const reward = (parseFloat(amount) * 0.045).toFixed(2);
+    const special = (parseFloat(amount) * 0.006).toFixed(2);
+    await apiCall('/order', 'POST', { email: loggedInEmail, amount, reward, special, final: finalAmt });
+
+    window.location.href = intentUrl;
 
     setTimeout(() => {
-      document.body.removeChild(iframe);
       if(!document.hidden) {
         showAppNotInstalledPopup(appDisplayName, playStoreUrl);
+      } else {
+        setTimeout(() => showScreenshotPopup(finalAmt), 1500);
       }
-    }, 1500);
-
-    await apiCall('/order', 'POST', { email: loggedInEmail, amount, reward: '0', special: '0', final: finalAmt });
-    showToast(`Opening ${userTool.name} to pay ₹${finalAmt}`, "success");
+    }, 2500);
   }
 
   // App Not Installed Popup
@@ -904,14 +951,61 @@
     document.body.appendChild(popup);
   }
 
-  // TOOL
+  // Screenshot + UTR Popup (NEW)
+  function showScreenshotPopup(finalAmt) {
+    const old = document.getElementById('screenshotPopup');
+    if(old) old.remove();
+
+    const popup = document.createElement('div');
+    popup.id = 'screenshotPopup';
+    popup.style.cssText = `position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;`;
+
+    popup.innerHTML = `
+      <div style="background:#fff;border-radius:20px;padding:20px;max-width:350px;width:100%;text-align:center;">
+        <h3 style="color:#129b5e;margin-bottom:10px;">Payment Screenshot Upload</h3>
+        <p style="font-size:13px;color:#666;margin-bottom:15px;">Payment karne ke baad screenshot aur UTR number daalein. (Amount: ₹${finalAmt})</p>
+        <input type="file" id="ssFile" accept="image/*" style="width:100%;margin-bottom:10px;padding:8px;border:1px solid #ccc;border-radius:8px;">
+        <input type="text" id="ssUtr" placeholder="UTR / Transaction ID" style="width:100%;margin-bottom:15px;padding:12px;border:1px solid #ccc;border-radius:8px;">
+        <button onclick="submitScreenshot('${finalAmt}')" style="width:100%;padding:14px;background:#129b5e;color:#fff;border:none;border-radius:12px;font-weight:600;margin-bottom:10px;">Submit</button>
+        <button onclick="document.getElementById('screenshotPopup').remove()" style="width:100%;padding:10px;background:#eee;border:none;border-radius:10px;color:#666;">Cancel</button>
+      </div>
+    `;
+    document.body.appendChild(popup);
+  }
+
+  async function submitScreenshot(finalAmt) {
+    const fileInput = document.getElementById('ssFile');
+    const utr = document.getElementById('ssUtr').value.trim();
+    if(!fileInput.files[0]) return showToast("Screenshot select karein", "error");
+    if(!utr) return showToast("UTR number daalein", "error");
+
+    const fd = new FormData();
+    fd.append('email', loggedInEmail);
+    fd.append('amount', finalAmt);
+    fd.append('utr', utr);
+    fd.append('screenshot', fileInput.files[0]);
+
+    try {
+      const res = await fetch(API + '/upload-screenshot', { method: 'POST', body: fd });
+      const data = await res.json();
+      if(data.ok) {
+        showToast("Screenshot submitted! Pending approval", "success");
+        document.getElementById('screenshotPopup').remove();
+        updateUserUI();
+      } else showToast(data.error || "Upload failed", "error");
+    } catch (e) {
+      showToast("Network error", "error");
+    }
+  }
+
+  // TOOL PIN (FIXED NUMERIC)
   function moveToNext(current, event) {
     if (event && event.key === 'Backspace' && current.value === '') {
       if (current.previousElementSibling) current.previousElementSibling.focus();
       return;
     }
+    current.value = current.value.replace(/[^0-9]/g, '').slice(0, 1);
     if (current.value.length >= 1) {
-      current.value = current.value.slice(0, 1);
       if (current.nextElementSibling) current.nextElementSibling.focus();
     }
   }
@@ -984,7 +1078,7 @@
     showPage('walletFormPage');
   }
 
-  // SAVE WALLET (Bina OTP — Phone + UPI)
+  // SAVE WALLET
   async function saveWallet() {
     const phone = document.getElementById('walletPhone').value.trim();
     const upi = document.getElementById('walletUpi').value.trim();
@@ -1022,17 +1116,56 @@
     });
   }
 
+  // HISTORY TABS (Receive = withdrawal/minus; Purchase = order + bonus)
   function switchHistoryTab(tab) {
     document.querySelectorAll('.history-tab').forEach(btn => btn.classList.remove('active'));
     if(tab === 'receive') {
       document.querySelectorAll('.history-tab')[0].classList.add('active');
       document.getElementById('historyContent-receive').classList.remove('hidden');
       document.getElementById('historyContent-purchase').classList.add('hidden');
+      renderReceiveHistory();
     } else {
       document.querySelectorAll('.history-tab')[1].classList.add('active');
       document.getElementById('historyContent-receive').classList.add('hidden');
       document.getElementById('historyContent-purchase').classList.remove('hidden');
+      renderPurchaseHistory();
     }
+  }
+
+  function renderReceiveHistory() {
+    const box = document.getElementById('historyContent-receive');
+    if(!userData || !userData.withdrawal || userData.withdrawal <= 0) {
+      box.innerHTML = `<p class="history-empty">No withdrawal/minus history</p>`;
+      return;
+    }
+    box.innerHTML = `
+      <div class="stat-card" style="margin-top:0;">
+        <div class="score-item"><span>Total Withdrawal / Minus</span><span class="score-minus">-₹${userData.withdrawal.toFixed(2)}</span></div>
+      </div>
+    `;
+  }
+
+  function renderPurchaseHistory() {
+    const box = document.getElementById('historyContent-purchase');
+    const orders = userData?.orders || [];
+    if(orders.length === 0) {
+      box.innerHTML = `<p class="history-empty">No purchase/order history</p>`;
+      return;
+    }
+    let html = `<div class="stat-card" style="margin-top:0;">`;
+    orders.forEach(o => {
+      html += `
+        <div class="score-item">
+          <div>
+            <div>Order ₹${o.amount}</div>
+            <div style="font-size:11px; color:#888;">Bonus: ₹${(o.bonus || 0).toFixed(2)}</div>
+          </div>
+          <span class="score-plus">+₹${(o.total || o.amount).toFixed(2)}</span>
+        </div>
+      `;
+    });
+    html += `</div>`;
+    box.innerHTML = html;
   }
 
   function switchTaskTab(tab, btn) {
@@ -1059,11 +1192,25 @@
     showToast("Withdrawal request sent!", "success");
   }
 
-  window.onload = async function() {
-    if(loggedInEmail) {
-      const data = await apiCall('/login', 'POST', { emailOrPhone: loggedInEmail, password: '' });
-      // Nothing
+  // SCORE HISTORY WITH RED/GREEN
+  function renderScoreHistory() {
+    const scoreList = document.getElementById('scoreHistoryList');
+    if(!scoreList) return;
+    const history = JSON.parse(localStorage.getItem('score_history')) || [];
+    if(history.length === 0) {
+      scoreList.innerHTML = `<p style="font-size:13px; color:#888;">No score history yet</p>`;
+      return;
     }
+    scoreList.innerHTML = history.map(item => `
+      <div class="score-item">
+        <span>${item.label}</span>
+        <span class="${item.amount >= 0 ? 'score-plus' : 'score-minus'}">${item.amount >= 0 ? '+' : ''}₹${Math.abs(item.amount).toFixed(2)}</span>
+      </div>
+    `).join('');
+  }
+
+  window.onload = async function() {
+    renderScoreHistory();
   };
 </script>
 </body>
