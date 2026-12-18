@@ -666,29 +666,58 @@
   let loggedInEmail = localStorage.getItem('user_email') || '';
   let userData = null;
   let activeTools = JSON.parse(localStorage.getItem('active_tools')) || [];
-
-  // WALLET APPS WITH YOUR GIVEN LOGOS
-  const walletApps = {
-    "Personal": [
-      { name: "Mobikwik", icon: "https://i.ibb.co/FqgXKMyr/IMG-75f51454-936f-47c9-8b79-c130daca88dd.png", limit: "Payin 100.00 - 50000.00" },
-      { name: "Paytm", icon: "https://i.ibb.co/9zp3sYH/IMG-412cb4a7-b650-4177-af2f-8b05dd947502.png", limit: "Payin 100.00 - 50000.00" },
-      { name: "Freecharge", icon: "https://i.ibb.co/mCrV4HrQ/IMG-2a663999-262a-4c56-92a4-116c5b5d4862.png", limit: "Payin 100.00 - 50000.00" },
-      { name: "Phonepe", icon: "https://i.ibb.co/67ZQ9Gvx/IMG-7610eb0f-50fd-421f-8617-bddaae2d0521.png", limit: "Payin 50.00 - 1000.00" },
-      { name: "Navi", icon: "https://i.ibb.co/k6qk8X2F/IMG-f0726507-3d23-44bf-aebf-f20f29cb9ade.png", limit: "Payin 50.00 - 50000.00" },
-      { name: "SuperMoney", icon: "https://i.ibb.co/ycQZgjx8/IMG-60965ac7-33a6-4cd1-979d-caa9f7336b69.png", limit: "Payin 50.00 - 50000.00" }
-    ],
-    "Business": [
-      { name: "Paytm Business", icon: "https://i.ibb.co/NnKMNhdT/601b02c08ebdc.png", limit: "Payin 10.00 - 50000.00" },
-      { name: "GooglePay Business", icon: "https://i.ibb.co/ksjvZtZR/IMG-4b4cbada-3fed-41a4-a3b3-e3aeb818fcc4.jpg", limit: "Payin 10.00 - 1000.00" }
-    ]
-  };
-
   function showToast(msg, type = "normal") {
     const toast = document.getElementById('toast');
     toast.textContent = msg;
     toast.className = 'toast show ' + (type === "error" ? "error" : (type === "success" ? "success" : ""));
     setTimeout(() => { toast.className = 'toast'; }, 3000);
-  }
+  // WALLET APPS WITH CORRECT LOGOS
+const walletApps = {
+  "Personal": [
+    { 
+      name: "Mobikwik", 
+      icon: "https://i.ibb.co/mKvDkTD/IMG-f0726507-3d23-44bf-aebf-f20f29cb9ade.png", 
+      limit: "Payin 100.00 - 50000.00" 
+    },
+    { 
+      name: "Paytm", 
+      icon: "https://i.ibb.co/MyqZyrb5/IMG-7610eb0f-50fd-421f-8617-bddaae2d0521.png", 
+      limit: "Payin 100.00 - 50000.00" 
+    },
+    { 
+      name: "Freecharge", 
+      icon: "https://i.ibb.co/Y7YYvKvT/IMG-412cb4a7-b650-4177-af2f-8b05dd947502.png", 
+      limit: "Payin 100.00 - 50000.00" 
+    },
+    { 
+      name: "Phonepe", 
+      icon: "https://i.ibb.co/Y4Ppdtxz/IMG-2a663999-262a-4c56-92a4-116c5b5d4862.png", 
+      limit: "Payin 50.00 - 1000.00" 
+    },
+    { 
+      name: "Navi", 
+      icon: "https://i.ibb.co/RGKcyH0z/IMG-75f51454-936f-47c9-8b79-c130daca88dd.png", 
+      limit: "Payin 50.00 - 50000.00" 
+    },
+    { 
+      name: "SuperMoney", 
+      icon: "https://i.ibb.co/Vc5khZdL/IMG-4b4cbada-3fed-41a4-a3b3-e3aeb818fcc4.jpg", 
+      limit: "Payin 50.00 - 50000.00" 
+    }
+  ],
+  "Business": [
+    { 
+      name: "Paytm Business", 
+      icon: "https://i.ibb.co/jvGQL7cg/IMG-60965ac7-33a6-4cd1-979d-caa9f7336b69.png", 
+      limit: "Payin 10.00 - 50000.00" 
+    },
+    { 
+      name: "GooglePay Business", 
+      icon: "https://i.ibb.co/GLRmLpW/601b02c08ebdc.png", 
+      limit: "Payin 10.00 - 1000.00" 
+    }
+  ]
+};
 
   function showPage(pageId) {
     document.querySelectorAll('.app-container').forEach(p => p.classList.add('hidden'));
